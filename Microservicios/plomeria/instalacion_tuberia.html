@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Microservicios Locales • Instalación y Reparación de Tubería (Plomería)</title>
+  <meta name="description" content="Servicios profesionales de instalación de tuberías para obras nuevas y reparación/reemplazo de líneas de cobre, PVC y PEX. Garantía de flujo y durabilidad."/>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       ESTILOS BASE
+       =========================================
+    */
+    :root{
+      --accent: #0B61FF; /* Azul principal (Water/Plumbing) */
+      --accent-dark: #0950d0;
+      --success: #10B981;
+      --danger: #ef4444; 
+      --muted: #6B7280;
+      --bg: #0a0e1a;
+      --card: #131722;
+      --card-hover: #1a1f2e;
+      --text: #e5e7eb;
+      --text-bright: #ffffff;
+      --border: rgba(255,255,255,0.08);
+      --glow: rgba(11, 97, 255, 0.15);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Estilos base */
+    *{ box-sizing: border-box; margin: 0; padding: 0; }
+    body{ background-color: var(--bg); color: var(--text); min-height: 100vh; }
+    h1, h2, h3{ color: var(--text-bright); line-height: 1.2; }
+    a{ color: var(--accent); text-decoration: none; transition: color 0.3s; }
+    a:hover{ color: var(--accent-dark); }
+    .container{ max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Botones y Formularios */
+    button, .btn, input[type="submit"]{
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .primary{
+        background-color: var(--accent);
+        color: var(--text-bright);
+    }
+    .primary:hover{
+        background-color: var(--accent-dark);
+        box-shadow: 0 4px 15px var(--glow);
+    }
+    .secondary{
+        background-color: var(--card);
+        color: var(--text);
+        border: 1px solid var(--border);
+    }
+    .secondary:hover{
+        background-color: var(--card-hover);
+        border-color: var(--accent);
+    }
+
+    input:not([type="checkbox"]), textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--card);
+      color: var(--text);
+      font-size: 16px;
+      transition: border-color 0.3s;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Header y Navegación */
+    header{
+        background-color: rgba(10, 14, 26, 0.95);
+        backdrop-filter: blur(10px);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid var(--border);
+    }
+    nav{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+    }
+    .logo{
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--accent);
+    }
+    .nav-links{
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+    .nav-links a{
+        color: var(--text-bright);
+        font-weight: 500;
+        padding: 5px 0;
+        transition: color 0.3s, border-bottom 0.3s;
+    }
+    .nav-links a:hover{
+        color: var(--accent);
+    }
+    /* Estilo para resaltar la página activa */
+    .nav-links a.active-link, 
+    .nav-links .dropdown > a.active-link {
+        color: var(--accent);
+        font-weight: 700;
+        border-bottom: 2px solid var(--accent);
+    }
+    .nav-links .dropdown-content a.active-link {
+        color: var(--accent);
+        background-color: var(--bg);
+        font-weight: 600;
+    }
+    .hamburger{ display: none; background: none; border: none; color: var(--text-bright); padding: 5px; cursor: pointer; }
+
+    /* Dropdown Menus */
+    .dropdown {
+        position: relative;
+    }
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        min-width: 280px;
+        background-color: var(--card-hover);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+        border-radius: 6px;
+        padding: 8px 0;
+        z-index: 100;
+        top: calc(100% + 10px); 
+        left: -10px; 
+        border: 1px solid var(--border);
+    }
+    .dropdown-content a {
+        color: var(--text);
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        font-weight: 400;
+    }
+    .dropdown-content a:hover {
+        background-color: var(--bg);
+        color: var(--accent);
+    }
+
+    /* Contenido específico de esta página */
+    section{ padding: 80px 0; }
+    section h2{ font-size: 36px; text-align: center; margin-bottom: 40px; }
+
+    .service-hero {
+        padding: 100px 0 60px;
+        background: radial-gradient(circle at 10% 50%, var(--glow) 0%, transparent 45%); 
+    }
+    .service-hero h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+        color: var(--text-bright);
+    }
+    .service-hero p {
+        font-size: 20px;
+        color: var(--muted);
+        max-width: 800px;
+        margin-bottom: 30px;
+    }
+    .service-hero .cta-buttons button {
+        margin-right: 15px;
+    }
+
+    /* Tipos de Servicio / Materiales */
+    .material-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        text-align: left;
+    }
+    .material-card {
+        background-color: var(--card);
+        padding: 30px;
+        border-radius: 12px;
+        border-left: 5px solid var(--success); 
+        display: flex;
+        flex-direction: column;
+    }
+    .material-card > div:first-child {
+        color: var(--success);
+        margin-bottom: 15px;
+    }
+    .material-card h3 {
+        font-size: 22px;
+        margin-bottom: 10px;
+        color: var(--text-bright);
+    }
+    .material-card p {
+        color: var(--text);
+        font-size: 15px;
+    }
+    
+    /* Sección Proceso de Reparación */
+    .proceso-item {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 30px;
+        padding: 20px;
+        background-color: var(--card);
+        border-radius: 8px;
+    }
+    .proceso-item .step-number {
+        font-size: 32px;
+        font-weight: 900;
+        color: var(--accent);
+        flex-shrink: 0;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid var(--accent);
+    }
+    .proceso-item h4 {
+        margin: 0 0 5px 0;
+        color: var(--text-bright);
+    }
+    .proceso-item p {
+        margin: 0;
+        color: var(--text);
+        font-size: 15px;
+    }
+
+    /* Opciones de Servicio (Paquetes) */
+    .package-grid {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+    .package-card {
+        background-color: var(--card);
+        padding: 40px;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 400px;
+        border: 2px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s, border-color 0.3s;
+    }
+    .package-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent);
+    }
+    .package-card.featured {
+        background-color: var(--card-hover);
+        border-color: var(--accent);
+        box-shadow: 0 0 25px var(--glow);
+    }
+    .package-card h3 {
+        font-size: 28px;
+        margin-bottom: 10px;
+        color: var(--accent);
+    }
+    .package-card .price {
+        font-size: 42px;
+        font-weight: 800;
+        margin-bottom: 25px;
+        color: var(--text-bright);
+    }
+    .package-card ul {
+        list-style: none;
+        text-align: left;
+        margin-bottom: 30px;
+        flex-grow: 1;
+    }
+    .package-card ul li {
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--border);
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 16px;
+    }
+    .package-card ul li:last-child {
+        border-bottom: none;
+    }
+    .package-card button {
+        margin-top: auto;
+        width: 100%;
+        justify-content: center;
+    }
+    .package-card .note {
+        font-size: 14px;
+        color: var(--muted);
+        text-align: center;
+        margin-top: 15px;
+    }
+
+
+    /* Footer */
+    footer{
+        border-top: 1px solid var(--border);
+        padding: 30px 0;
+        text-align: center;
+        color: var(--muted);
+        margin-top: 40px;
+    }
+
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.8);
+        padding-top: 50px;
+    }
+    .modal-content {
+        background-color: var(--card);
+        margin: 5% auto;
+        padding: 30px;
+        border: 1px solid var(--border);
+        width: 90%;
+        max-width: 500px;
+        border-radius: 12px;
+        position: relative;
+    }
+    .close-btn {
+        color: var(--muted);
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+    .close-btn:hover,
+    .close-btn:focus {
+        color: var(--text-bright);
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .modal-content h3{ margin-bottom: 20px; }
+
+    /* Estilos del modal de Login */
+    .modal-tab-nav {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+    .modal-tab-nav button {
+        flex: 1;
+        padding: 12px 10px;
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-weight: 600;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        transition: border-color 0.3s, color 0.3s;
+    }
+    .modal-tab-nav button:hover {
+        color: var(--text-bright);
+    }
+    .modal-tab-nav button.active {
+        color: var(--accent);
+        border-bottom: 3px solid var(--accent);
+    }
+    .tab-content {
+        display: none;
+    }
+    .tab-content.active {
+        display: block;
+    }
+    .form-group {
+        margin-bottom: 20px;
+    }
+    .form-group label {
+        display: block; 
+        font-weight: 600; 
+        margin-bottom: 5px; 
+        color: var(--text-bright);
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+        /* Navegación Móvil */
+        .hamburger{ display: block; }
+        .nav-links{
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 67px;
+            right: 0;
+            left: 0;
+            background-color: var(--bg);
+            border-top: 1px solid var(--border);
+            padding: 20px 0;
+            align-items: flex-start;
+            z-index: 999;
+        }
+        .nav-links.active{ display: flex; }
+        .nav-links a, .nav-links button{
+            width: 100%;
+            padding: 10px 20px;
+            text-align: left;
+        }
+        .nav-links button{ margin-top: 10px; }
+
+        .dropdown { width: 100%; }
+        .dropdown > a { padding: 10px 20px; width: 100%; }
+        .dropdown-content {
+            position: static; 
+            width: 90%;
+            margin: 0 auto 10px;
+            box-shadow: none;
+            background-color: var(--card); 
+        }
+        .dropdown-content a {
+            padding-left: 30px; 
+        }
+
+        /* Contenido */
+        .service-hero h1{ font-size: 36px; }
+        .package-grid { flex-direction: column; align-items: center; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+        <nav role="navigation" aria-label="Menú principal">
+            <div class="logo">Microservicios Locales</div>
+            <div class="nav-links" id="navLinks" role="menu">
+                <a href="../index.html" role="menuitem">Inicio</a> <div class="dropdown">
+                    <a href="../servicios.html" data-dropdown-id="servicesMenu" aria-expanded="false" role="button" aria-controls="servicesMenu" style="display:flex;align-items:center;gap:5px;">
+                        Servicios
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </a>
+                    <div class="dropdown-content" id="servicesMenu" aria-hidden="true" role="menu">
+                        <a href="../servicios/reparacion_hardware.html" role="menuitem">Reparación de Hardware</a>
+                        <a href="../servicios/mantenimiento_preventivo.html" role="menuitem">Mantenimiento Preventivo</a>
+                        <a href="../servicios/formateos.html" role="menuitem">Formateos</a>
+                        <a href="../servicios/limpieza_virus.html" role="menuitem">Limpieza de Virus</a>
+                        <a href="../servicios/instalacion_software.html" role="menuitem">Instalación de Software</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="../plomeria.html" data-dropdown-id="plomeriaMenu" aria-expanded="false" role="button" aria-controls="plomeriaMenu" class="active-link" style="display:flex;align-items:center;gap:5px;">
+                        Plomería
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </a>
+                    <div class="dropdown-content" id="plomeriaMenu" aria-hidden="true" role="menu">
+                        <a href="../plomeria/fugas.html" role="menuitem">Fugas</a>
+                        <a href="../plomeria/instalacion_tuberia.html" role="menuitem" class="active-link">Instalación y Reparación de Tubería</a>
+                        <a href="../plomeria/mantenimiento_general.html" role="menuitem">Mantenimiento General</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="../electricidad.html" data-dropdown-id="electricidadMenu" aria-expanded="false" role="button" aria-controls="electricidadMenu" style="display:flex;align-items:center;gap:5px;">
+                        Electricidad
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </a>
+                    <div class="dropdown-content" id="electricidadMenu" aria-hidden="true" role="menu">
+                        <a href="../electricidad/instalaciones_casa.html" role="menuitem">Instalaciones Casa Habitación</a>
+                        <a href="../electricidad/cortos_fallas.html" role="menuitem">Cortos/Fallas Eléctricas</a>
+                        <a href="../electricidad/diagnostico.html" role="menuitem">Diagnóstico</a>
+                    </div>
+                </div>
+
+                <a href="../nosotros.html" role="menuitem">Nosotros</a>
+                <a href="../solicitar_servicio.html" role="menuitem">Solicitar servicio</a>
+                <a href="../ubicacion.html" role="menuitem">Ubicacion</a>
+                <a href="../contacto.html" role="menuitem">Contacto</a>
+                <a href="../testimonios.html" role="menuitem">Testimonios</a>
+                <a href="../faq.html" role="menuitem">Preguntas frecuentes</a>
+                <a href="../consejos.html" role="menuitem">Consejos</a>
+
+                <button id="loginBtn" class="secondary" role="menuitem">Acceder</button>
+            </div>
+            <button class="hamburger" id="hamb" aria-label="Abrir menú" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </nav>
+    </div>
+  </header>
+  <section class="service-hero">
+    <div class="container">
+      <h1>Instalación y Mantenimiento de Tuberías Residenciales e Industriales</h1>
+      <p>Ya sea para una obra nueva o para modernizar el sistema de agua de tu hogar o negocio, garantizamos una instalación profesional, duradera y libre de problemas, utilizando los mejores materiales del mercado.</p>
+      
+      <div class="cta-buttons">
+        <button class="primary" id="requestServiceBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          Cotizar Proyecto de Tubería
+        </button>
+        <a href="#proceso" class="secondary btn">Ver Proceso de Reparación</a>
+      </div>
+    </div>
+  </section>
+  
+  <hr style="border-color: var(--border); margin: 0;"/>
+
+  <section id="materiales">
+    <div class="container">
+        <h2 style="margin-bottom: 20px;">Reparamos e Instalamos con los Materiales de Mayor Calidad</h2>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto 40px; color: var(--text);">Especialistas en sistemas de agua potable, drenaje, gas y calefacción.</p>
+        <div class="material-grid">
+            <div class="material-card">
+                <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H7M17 19H7"></path></svg></div>
+                <h3>Tubería de Cobre</h3>
+                <p>Reparaciones por soldadura y reemplazo de tramos dañados. Ideal para agua caliente y sistemas de alta presión.</p>
+            </div>
+            <div class="material-card">
+                <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10c0-5.523-4.477-10-10-10zM12 18V6"></path></svg></div>
+                <h3>Tubería PVC y CPVC</h3>
+                <p>Instalación para líneas de drenaje y agua fría. Trabajamos con diámetros residenciales e industriales, asegurando uniones perfectas.</p>
+            </div>
+            <div class="material-card">
+                <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2zM12 6v6l4 2"></path></svg></div>
+                <h3>Instalación de Drenaje</h3>
+                <p>Diseño e instalación de sistemas de drenaje eficientes, incluyendo coladeras, bajadas pluviales y conexiones sanitarias.</p>
+            </div>
+            <div class="material-card">
+                <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"></path><path d="M22 10l-1.5-1.5-2.5-2.5-3-3-4-4L2 10"></path><path d="M12 22v-8"></path><path d="M12 14h10"></path></svg></div>
+                <h3>Reemplazo de Líneas Antiguas</h3>
+                <p>Eliminamos tuberías viejas de hierro galvanizado o plomo y las reemplazamos por materiales modernos, mejorando la calidad del agua.</p>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <section id="proceso" style="background-color: var(--card-hover);">
+    <div class="container">
+      <h2>Nuestro Proceso para Garantizar Tuberías de Calidad</h2>
+      <p style="text-align: center; max-width: 700px; margin: 0 auto 40px; color: var(--text);">Seguimos un proceso riguroso para asegurar la durabilidad y funcionalidad de tu sistema de plomería.</p>
+      
+      <div style="max-width: 900px; margin: 0 auto;">
+          <div class="proceso-item">
+              <div class="step-number">1</div>
+              <div>
+                  <h4>Diagnóstico y Planificación (Cotización)</h4>
+                  <p>Evaluamos la necesidad (fuga, obra nueva, reemplazo) y determinamos el material y la ruta más eficiente para la instalación.</p>
+              </div>
+          </div>
+          <div class="proceso-item">
+              <div class="step-number">2</div>
+              <div>
+                  <h4>Preparación y Aislamiento</h4>
+                  <p>Cerramos la llave principal, drenamos las líneas y preparamos la zona de trabajo (incluyendo excavación o demolición mínima).</p>
+              </div>
+          </div>
+          <div class="proceso-item">
+              <div class="step-number">3</div>
+              <div>
+                  <h4>Instalación o Reemplazo de Tubería</h4>
+                  <p>Realizamos cortes limpios, uniones, soldaduras o termofusiones según el material, asegurando una conexión hermética.</p>
+              </div>
+          </div>
+          <div class="proceso-item">
+              <div class="step-number">4</div>
+              <div>
+                  <h4>Prueba de Presión y Sellado</h4>
+                  <p>Presurizamos la línea para verificar que no haya fugas. Una vez confirmado el sellado, reparamos los muros o pisos afectados.</p>
+              </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="paquetes">
+    <div class="container">
+      <h2>Planes de Servicio de Tubería</h2>
+      <p style="text-align: center; max-width: 700px; margin: 0 auto 40px; color: var(--text);">Desde una reparación rápida hasta una instalación completa.</p>
+      
+      <div class="package-grid">
+        <div class="package-card">
+          <h3>Reparación de Tramo Único</h3>
+          <div class="price">Desde $600 MXN</div>
+          <ul>
+            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--success);"><polyline points="20 6 9 17 4 12"></polyline></svg> Reparación o reemplazo de una sección de tubería pequeña.</li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--success);"><polyline points="20 6 9 17 4 12"></polyline></svg> Aplicable a cobre, PVC o manguera.</li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--success);"><polyline points="20 6 9 17 4 12"></polyline></svg> Incluye prueba de presión del tramo reparado.</li>
+          </ul>
+          <button class="primary" data-package="Reparación de Tramo Único">Solicitar Reparación Rápida</button>
+          <div class="note">*No incluye el costo de los materiales (se cotizan en el sitio).</div>
+        </div>
+        
+        <div class="package-card featured">
+          <h3>Cotización de Proyecto Completo</h3>
+          <div class="price">Cotizar</div>
+          <ul>
+            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--success);"><polyline points="20 6 9 17 4 12"></polyline></svg> Visita de inspección y medición en sitio.</li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--success);"><polyline points="20 6 9 17 4 12"></polyline></svg> Diseño de ruta de tuberías para obra nueva o remodelación.</li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--success);"><polyline points="20 6 9 17 4 12"></polyline></svg> Cotización detallada incluyendo materiales, mano de obra y garantía.</li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--success);"><polyline points="20 6 9 17 4 12"></polyline></svg> Asesoría en la elección del mejor material (Cobre, PVC, PEX).</li>
+          </ul>
+          <button class="primary" data-package="Cotización de Proyecto Completo">Agendar Visita de Cotización</button>
+          <div class="note">*Costo de visita deducible del total del proyecto si se contrata.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2024 Microservicios Locales. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <div id="requestModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">×</span>
+      <h3 id="modalTitle">Solicitar Servicio</h3>
+      <form id="requestForm">
+        <label for="serviceType">Tipo de Servicio Solicitado</label>
+        <input type="text" id="serviceType" name="serviceType" readonly required value="Instalación y Reparación de Tubería" style="background-color: var(--card-hover); font-weight: 600;">
+
+        <label for="name">Tu Nombre Completo</label>
+        <input type="text" id="reqName" name="name" required>
+
+        <label for="phone">Teléfono de Contacto</label>
+        <input type="tel" id="reqPhone" name="phone" required>
+
+        <label for="details">Detalle del Problema (Máximo 200 caracteres)</label>
+        <textarea id="details" name="details" rows="3" maxlength="200" required placeholder="Ej: Necesito reemplazar la tubería de cobre de mi baño por una nueva. Solicito cotización de proyecto."></textarea>
+
+        <div style="display:flex; justify-content: space-between; gap: 10px; margin-top: 10px;">
+          <button type="button" class="secondary" id="cancelReq" style="flex: 1;">Cancelar</button>
+          <button type="submit" class="primary" style="flex: 1;">Confirmar Solicitud</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="loginModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" aria-hidden="true">
+    <div class="modal-content" style="max-width: 450px;">
+      <span class="close-btn" id="closeLoginModal">×</span>
+      <h3 id="loginModalTitle" style="text-align: center;">Acceder al Panel</h3>
+      <p style="color: var(--muted); margin-bottom: 25px; text-align: center;">Selecciona tu tipo de cuenta para continuar.</p>
+      
+      <div class="modal-tab-nav">
+        <button id="tabClient" class="active" data-tab="client">Cliente</button>
+        <button id="tabTechnician" data-tab="technician">Técnico</button>
+        <button id="tabAdmin" data-tab="admin">Admin</button>
+      </div>
+
+      <div id="client" class="tab-content active">
+        <form id="loginFormClient">
+          <div class="form-group">
+            <label for="clientEmail">Email de Cliente</label>
+            <input type="email" id="clientEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="clientPassword">Contraseña</label>
+            <input type="password" id="clientPassword" name="password" required>
+          </div>
+          <button type="submit" class="primary" style="width: 100%; justify-content: center; padding: 12px 20px;">Acceder como Cliente</button>
+          <p style="text-align: center; margin-top: 15px;"><a href="#" class="forgotPassword" style="font-size: 14px;">¿Olvidaste tu contraseña?</a></p>
+          <p style="text-align: center; margin-top: 15px; border-top: 1px solid var(--border); padding-top: 15px;"><a href="#" id="registerLinkClient">¿Aún no tienes cuenta? Regístrate aquí</a></p>
+        </form>
+      </div>
+
+      <div id="technician" class="tab-content">
+        <form id="loginFormTechnician">
+          <div class="form-group">
+            <label for="techEmail">Email de Técnico</label>
+            <input type="email" id="techEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="techPassword">Contraseña</label>
+            <input type="password" id="techPassword" name="password" required>
+          </div>
+          <button type="submit" class="secondary" style="width: 100%; justify-content: center; padding: 12px 20px;">Acceder como Técnico</button>
+          <p style="text-align: center; margin-top: 15px;"><a href="#" class="forgotPassword" style="font-size: 14px;">¿Olvidaste tu contraseña?</a></p>
+        </form>
+      </div>
+
+      <div id="admin" class="tab-content">
+        <form id="loginFormAdmin">
+          <div class="form-group">
+            <label for="adminEmail">Email de Administrador</label>
+            <input type="email" id="adminEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="adminCode">Código de Acceso Único</label>
+            <input type="password" id="adminCode" name="code" required>
+          </div>
+          <button type="submit" class="secondary" style="width: 100%; justify-content: center; padding: 12px 20px; background-color: var(--danger);">Acceder como Admin</button>
+          <p style="text-align: center; margin-top: 15px; color: var(--muted); font-size: 14px;">Solo para personal autorizado.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================================
+    // LÓGICA DE NAVEGACIÓN (HAMBURGER Y DROPDOWNS)
+    // ==========================================================
+    const hamb = document.getElementById('hamb');
+    const navLinks = document.getElementById('navLinks');
+    hamb.addEventListener('click', () => {
+        const isExpanded = hamb.getAttribute('aria-expanded') === 'true' || false;
+        hamb.setAttribute('aria-expanded', !isExpanded);
+        navLinks.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.dropdown > a[data-dropdown-id]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const menuId = btn.getAttribute('data-dropdown-id');
+        const menu = document.getElementById(menuId);
+        if (menu) {
+          const isExpanded = btn.getAttribute('aria-expanded') === 'true' || false;
+          document.querySelectorAll('.dropdown-content').forEach(otherMenu => {
+            if (otherMenu !== menu) {
+              otherMenu.style.display = 'none';
+              document.querySelector(`[data-dropdown-id="${otherMenu.id}"]`)?.setAttribute('aria-expanded', 'false');
+            }
+          });
+          btn.setAttribute('aria-expanded', !isExpanded);
+          menu.style.display = isExpanded ? 'none' : 'block';
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+        document.querySelectorAll('.dropdown').forEach(dropdown => {
+            const btn = dropdown.querySelector('a[data-dropdown-id]');
+            const menu = dropdown.querySelector('.dropdown-content');
+            if (btn && menu && !dropdown.contains(e.target)) {
+                menu.style.display = 'none';
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+
+
+    // ==========================================================
+    // LÓGICA DE MODAL DE SOLICITUD DE SERVICIO
+    // ==========================================================
+    const requestModal = document.getElementById('requestModal');
+    const requestServiceBtn = document.getElementById('requestServiceBtn');
+    const closeRequestModal = document.getElementById('closeModal');
+    const cancelReq = document.getElementById('cancelReq');
+    const serviceField = document.getElementById('serviceType');
+    
+    function openRequestModal(service = 'Instalación y Reparación de Tubería') {
+      requestModal.style.display = 'block';
+      requestModal.setAttribute('aria-hidden', 'false');
+      serviceField.value = service; 
+      setTimeout(() => document.getElementById('reqName').focus(), 100);
+    }
+    
+    document.querySelectorAll('#requestServiceBtn, [data-package]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const package = btn.getAttribute('data-package') || '';
+            const serviceName = package ? `Tubería: ${package}` : 'Instalación y Reparación de Tubería';
+            openRequestModal(serviceName);
+        });
+    });
+
+    function closeReq(){
+      requestModal.style.display='none';
+      requestModal.setAttribute('aria-hidden', 'true');
+    }
+
+    if(closeRequestModal) closeRequestModal.addEventListener('click', closeReq);
+    if(cancelReq) cancelReq.addEventListener('click', closeReq);
+    if(requestModal) requestModal.addEventListener('click',e=>{ if(e.target===requestModal) closeReq() });
+
+    document.getElementById('requestForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      alert(`¡Solicitud de ${serviceField.value} enviada con éxito! (Simulación)`);
+      e.target.reset();
+      closeReq();
+    });
+
+
+    // ==========================================================
+    // LÓGICA DE MODAL DE ACCESO (LOGIN) - CORREGIDA
+    // ==========================================================
+    const loginModal = document.getElementById('loginModal');
+    const loginBtn = document.getElementById('loginBtn');
+    const closeLoginModal = document.getElementById('closeLoginModal');
+    const tabButtons = document.querySelectorAll('.modal-tab-nav button');
+
+    // Abrir Modal
+    if(loginBtn) {
+        loginBtn.addEventListener('click', () => {
+            if (loginModal) {
+                loginModal.style.display = 'block';
+                loginModal.setAttribute('aria-hidden', 'false');
+                
+                // Reiniciar a la pestaña Cliente por defecto
+                document.getElementById('tabClient').click();
+                setTimeout(() => document.getElementById('clientEmail').focus(), 100);
+            }
+        });
+    }
+
+    // Cerrar Modal
+    function hideLogin() {
+        if(loginModal) {
+            loginModal.style.display = 'none';
+            loginModal.setAttribute('aria-hidden', 'true');
+        }
+    }
+
+    if(closeLoginModal) closeLoginModal.addEventListener('click', hideLogin);
+    if(loginModal) loginModal.addEventListener('click', e => {
+        if (e.target === loginModal) hideLogin();
+    });
+
+    // Lógica de Pestañas (Tabs)
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const targetTab = button.getAttribute('data-tab');
+
+            // Desactivar todas
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            // Activar seleccionada
+            button.classList.add('active');
+            document.getElementById(targetTab).classList.add('active');
+        });
+    });
+
+    // Simulación de envío de formularios de Login
+    document.getElementById('loginFormClient')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Iniciando sesión como Cliente... (Simulación)');
+        hideLogin();
+    });
+    document.getElementById('loginFormTechnician')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Iniciando sesión como Técnico... (Simulación)');
+        hideLogin();
+    });
+    document.getElementById('loginFormAdmin')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Accediendo al Panel de Administración... (Simulación)');
+        hideLogin();
+    });
+    
+    // Links extra
+    document.querySelectorAll('.forgotPassword').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Recuperación de contraseña (Simulación)');
+        });
+    });
+    document.getElementById('registerLinkClient')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Ir a registro de cliente (Simulación)');
+    });
+
+  </script>
+</body>
+</html>

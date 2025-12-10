@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Microservicios Locales • Testimonios de Clientes</title>
+  <meta name="description" content="Lee las opiniones y testimonios reales de nuestros clientes satisfechos en servicios de informática, plomería y electricidad."/>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       ESTILOS BASE (Copiados y adaptados)
+       =========================================
+    */
+    :root{
+      --accent: #0B61FF; /* Azul principal (Neutral/General) */
+      --accent-dark: #0950d0;
+      --success: #10B981;
+      --danger: #ef4444; 
+      --muted: #6B7280;
+      --bg: #0a0e1a;
+      --card: #131722;
+      --card-hover: #1a1f2e;
+      --text: #e5e7eb;
+      --text-bright: #ffffff;
+      --border: rgba(255,255,255,0.08);
+      --glow: rgba(11, 97, 255, 0.15); /* Resplandor azul */
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Estilos base */
+    *{ box-sizing: border-box; margin: 0; padding: 0; }
+    body{ background-color: var(--bg); color: var(--text); min-height: 100vh; }
+    h1, h2, h3{ color: var(--text-bright); line-height: 1.2; }
+    a{ color: var(--accent); text-decoration: none; transition: color 0.3s; }
+    a:hover{ color: var(--accent-dark); }
+    .container{ max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Botones y Formularios */
+    button, .btn, input[type="submit"]{
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .primary{
+        background-color: var(--accent);
+        color: var(--bg); /* Texto oscuro sobre fondo claro */
+    }
+    .primary:hover{
+        background-color: var(--accent-dark);
+        box-shadow: 0 4px 15px var(--glow);
+    }
+    .secondary{
+        background-color: var(--card);
+        color: var(--text);
+        border: 1px solid var(--border);
+    }
+    .secondary:hover{
+        background-color: var(--card-hover);
+        border-color: var(--accent);
+    }
+
+    input:not([type="checkbox"]), textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--card);
+      color: var(--text);
+      font-size: 16px;
+      transition: border-color 0.3s;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Header y Navegación */
+    header{
+        background-color: rgba(10, 14, 26, 0.95);
+        backdrop-filter: blur(10px);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid var(--border);
+    }
+    nav{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+    }
+    .logo{
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--accent);
+    }
+    .nav-links{
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+    .nav-links a{
+        color: var(--text-bright);
+        font-weight: 500;
+        padding: 5px 0;
+        transition: color 0.3s, border-bottom 0.3s;
+    }
+    .nav-links a:hover{
+        color: var(--accent);
+    }
+    /* Estilo para resaltar la página activa */
+    .nav-links a.active-link, 
+    .nav-links .dropdown > a.active-link {
+        color: var(--accent);
+        font-weight: 700;
+        border-bottom: 2px solid var(--accent);
+    }
+    .nav-links .dropdown-content a.active-link {
+        color: var(--accent);
+        background-color: var(--bg);
+        font-weight: 600;
+    }
+    .hamburger{ display: none; background: none; border: none; color: var(--text-bright); padding: 5px; cursor: pointer; }
+
+    /* Dropdown Menus */
+    .dropdown {
+        position: relative;
+    }
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        min-width: 280px;
+        background-color: var(--card-hover);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+        border-radius: 6px;
+        padding: 8px 0;
+        z-index: 100;
+        top: calc(100% + 10px); 
+        left: -10px; 
+        border: 1px solid var(--border);
+    }
+    .dropdown-content a {
+        color: var(--text);
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        font-weight: 400;
+    }
+    .dropdown-content a:hover {
+        background-color: var(--bg);
+        color: var(--accent);
+    }
+
+    /* Contenido específico de esta página */
+    section{ padding: 80px 0; }
+    section h2{ font-size: 36px; text-align: center; margin-bottom: 40px; }
+
+    .testimonials-hero {
+        padding: 100px 0 60px;
+        text-align: center;
+        background: linear-gradient(to bottom, var(--card) 0%, var(--bg) 100%);
+    }
+    .testimonials-hero h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+        color: var(--accent);
+    }
+    .testimonials-hero p {
+        font-size: 20px;
+        color: var(--muted);
+        max-width: 800px;
+        margin: 0 auto 40px;
+    }
+
+    /* Grid de Testimonios */
+    .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+
+    .testimonial-card {
+        background-color: var(--card);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .testimonial-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px var(--glow);
+    }
+
+    .rating {
+        display: flex;
+        margin-bottom: 15px;
+    }
+    .rating svg {
+        width: 20px;
+        height: 20px;
+        fill: #FFC107; /* Amarillo de estrella */
+        stroke: #FFC107;
+        margin-right: 2px;
+    }
+
+    .quote-text {
+        font-style: italic;
+        line-height: 1.6;
+        color: var(--text);
+        margin-bottom: 25px;
+    }
+    
+    .client-info {
+        border-top: 1px solid var(--border);
+        padding-top: 15px;
+    }
+    .client-info strong {
+        display: block;
+        font-size: 18px;
+        color: var(--text-bright);
+    }
+    .client-info span {
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+    /* Call to Action */
+    .cta-review {
+      text-align: center;
+      padding: 60px 20px;
+      background-color: var(--card-hover);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 60px;
+    }
+    .cta-review h3 {
+      font-size: 32px;
+      margin-bottom: 15px;
+      color: var(--success); /* Un color que destaque */
+    }
+    .cta-review p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+
+    /* Footer */
+    footer{
+        border-top: 1px solid var(--border);
+        padding: 30px 0;
+        text-align: center;
+        color: var(--muted);
+        margin-top: 40px;
+    }
+
+    /* Modal */ 
+    .modal { 
+        display: none; 
+        position: fixed; 
+        z-index: 2000; 
+        left: 0; 
+        top: 0; 
+        width: 100%; 
+        height: 100%; 
+        overflow: auto; 
+        background-color: rgba(0,0,0,0.8); 
+        padding-top: 50px; 
+    } 
+    .modal-content { 
+        background-color: var(--card); 
+        margin: 5% auto; 
+        padding: 30px; 
+        border: 1px solid var(--border); 
+        width: 90%; 
+        max-width: 500px; 
+        border-radius: 12px; 
+        position: relative; 
+    } 
+    .close-btn { 
+        color: var(--muted); 
+        float: right; 
+        font-size: 28px; 
+        font-weight: bold; 
+        transition: color 0.3s; 
+    } 
+    .close-btn:hover, .close-btn:focus { 
+        color: var(--text-bright); 
+        text-decoration: none; 
+        cursor: pointer; 
+    } 
+    .modal-content h3{ 
+        margin-bottom: 20px; 
+    } 
+
+    /* Tabs para el Modal de Login */
+    .modal-tab-nav { 
+        display: flex; 
+        margin-bottom: 20px; 
+        border-bottom: 1px solid var(--border); 
+    }
+    .modal-tab-nav button { 
+        flex-grow: 1; 
+        padding: 10px 15px; 
+        background: none; 
+        border: none; 
+        color: var(--muted); 
+        cursor: pointer; 
+        border-bottom: 3px solid transparent; 
+        transition: all 0.3s; 
+        font-weight: 600; 
+    }
+    .modal-tab-nav button.active { 
+        color: var(--accent); 
+        border-bottom-color: var(--accent); 
+    }
+    .tab-content { 
+        display: none; 
+    }
+    .tab-content.active { 
+        display: block; 
+    }
+
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+        /* Navegación Móvil */
+        .hamburger{ display: block; }
+        .nav-links{
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 67px;
+            right: 0;
+            left: 0;
+            background-color: var(--bg);
+            border-top: 1px solid var(--border);
+            padding: 20px 0;
+            align-items: flex-start;
+            z-index: 999;
+        }
+        .nav-links.active{ display: flex; }
+        .nav-links a, .nav-links button{
+            width: 100%;
+            padding: 10px 20px;
+            text-align: left;
+        }
+        .nav-links button{ margin-top: 10px; }
+
+        .dropdown { width: 100%; }
+        .dropdown > a { padding: 10px 20px; width: 100%; }
+        .dropdown-content {
+            position: static; 
+            width: 90%;
+            margin: 0 auto 10px;
+            box-shadow: none;
+            background-color: var(--card); 
+        }
+        .dropdown-content a {
+            padding-left: 30px; 
+        }
+
+        /* Contenido */
+        .testimonials-hero h1{ font-size: 36px; }
+        .testimonial-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+        <nav role="navigation" aria-label="Menú principal">
+            <div class="logo">Microservicios Locales</div>
+            <div class="nav-links" id="navLinks" role="menu">
+                <a href="index.html" role="menuitem">Inicio</a>
+
+                <div class="dropdown">
+                    <a href="servicios.html" data-dropdown-id="servicesMenu" aria-expanded="false" role="button" aria-controls="servicesMenu" style="display:flex;align-items:center;gap:5px;">
+                        Servicios
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </a>
+                    <div class="dropdown-content" id="servicesMenu" aria-hidden="true" role="menu">
+                        <a href="servicios/reparacion_hardware.html" role="menuitem">Reparación de Hardware</a>
+                        <a href="servicios/mantenimiento_preventivo.html" role="menuitem">Mantenimiento Preventivo</a>
+                        <a href="servicios/formateos.html" role="menuitem">Formateos</a>
+                        <a href="servicios/limpieza_virus.html" role="menuitem">Limpieza de Virus</a>
+                        <a href="servicios/instalacion_software.html" role="menuitem">Instalación de Software</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="plomeria.html" data-dropdown-id="plomeriaMenu" aria-expanded="false" role="button" aria-controls="plomeriaMenu" style="display:flex;align-items:center;gap:5px;">
+                        Plomería
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </a>
+                    <div class="dropdown-content" id="plomeriaMenu" aria-hidden="true" role="menu">
+                        <a href="plomeria/fugas.html" role="menuitem">Fugas</a>
+                        <a href="plomeria/instalacion_tuberia.html" role="menuitem">Instalación y Reparación de Tubería</a>
+                        <a href="plomeria/mantenimiento_general.html" role="menuitem">Mantenimiento General</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="electricidad.html" data-dropdown-id="electricidadMenu" aria-expanded="false" role="button" aria-controls="electricidadMenu" style="display:flex;align-items:center;gap:5px;">
+                        Electricidad
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </a>
+                    <div class="dropdown-content" id="electricidadMenu" aria-hidden="true" role="menu">
+                        <a href="electricidad/instalaciones_casa.html" role="menuitem">Instalaciones Casa Habitación</a>
+                        <a href="electricidad/cortos_fallas.html" role="menuitem">Cortos/Fallas Eléctricas</a>
+                        <a href="electricidad/diagnostico.html" role="menuitem">Diagnóstico</a>
+                    </div>
+                </div>
+
+                <a href="nosotros.html" role="menuitem">Nosotros</a>
+                <a href="solicitar_servicio.html" role="menuitem">Solicitar servicio</a>
+                <a href="ubicacion.html" role="menuitem">Ubicacion</a>
+                <a href="contacto.html" role="menuitem">Contacto</a>
+                <a href="testimonios.html" role="menuitem" class="active-link">Testimonios</a>
+                <a href="faq.html" role="menuitem">Preguntas frecuentes</a>
+                <a href="consejos.html" role="menuitem">Consejos</a>
+
+                <a href="#" id="loginBtn" class="secondary" role="menuitem">Acceder</a>
+            </div>
+            <button class="hamburger" id="hamb" aria-label="Abrir menú" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </nav>
+    </div>
+  </header>
+  <section class="testimonials-hero">
+    <div class="container">
+      <h1>Lo que Dicen Nuestros Clientes</h1>
+      <p>Nuestra mejor publicidad es la satisfacción de quienes ya confiaron en nosotros para sus necesidades de tecnología, plomería y electricidad.</p>
+      <div style="font-size: 24px; font-weight: 700; color: var(--success);">
+          <span style="color: #FFC107;">★ 4.9/5.0</span> en más de 850 servicios completados.
+      </div>
+    </div>
+  </section>
+  
+  <hr style="border-color: var(--border); margin: 0;"/>
+
+  <section id="reviews">
+    <div class="container">
+      <h2>Experiencias Reales con Nuestros Técnicos</h2>
+
+      <div class="testimonial-grid">
+        
+        <div class="testimonial-card">
+            <div>
+                <div class="rating">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </div>
+                <p class="quote-text">"Mi laptop se congelaba constantemente. El técnico de Microservicios vino, hizo un diagnóstico rápido y limpió el software a fondo. Ahora va como nueva. ¡Totalmente recomendados por su honestidad!"</p>
+            </div>
+            <div class="client-info">
+                <strong>Alejandro M.</strong>
+                <span>Servicio de Limpieza de Virus (Informática)</span>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div>
+                <div class="rating">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </div>
+                <p class="quote-text">"Tuve una fuga de agua terrible a la medianoche. Llamé a su línea de emergencia y el plomero llegó en menos de una hora. ¡Salvaron mi fin de semana! Servicio 24/7 de verdad."</p>
+            </div>
+            <div class="client-info">
+                <strong>Laura G.</strong>
+                <span>Servicio de Fugas (Plomería)</span>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div>
+                <div class="rating">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><defs><linearGradient id="half-star-3"><stop offset="50%" style="stop-color:#FFC107"/><stop offset="50%" style="stop-color:currentColor"/></linearGradient></defs><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="url(#half-star-3)"></polygon></svg>
+                </div>
+                <p class="quote-text">"El electricista diagnosticó un corto circuito complejo en minutos. Fue muy profesional, explicó todo el proceso y el precio fue justo por la emergencia. Gran trabajo."</p>
+            </div>
+            <div class="client-info">
+                <strong>Carlos R.</strong>
+                <span>Servicio de Fallas Eléctricas (Electricidad)</span>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div>
+                <div class="rating">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </div>
+                <p class="quote-text">"Contratamos el plan de mantenimiento anual para la casa y la oficina. Es increíble tener un solo proveedor confiable para todo. Los recomiendo a mis vecinos siempre."</p>
+            </div>
+            <div class="client-info">
+                <strong>Sofía P.</strong>
+                <span>Mantenimiento General (Cliente Recurrente)</span>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div>
+                <div class="rating">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </div>
+                <p class="quote-text">"La reparación de mi PC de escritorio fue impecable. Solo les doy 4 estrellas porque la pieza tardó un día extra en llegar, pero el servicio en sí fue de 5. ¡Quedé muy conforme!"</p>
+            </div>
+            <div class="client-info">
+                <strong>Javier V.</strong>
+                <span>Reparación de Hardware (Informática)</span>
+            </div>
+        </div>
+        
+        <div class="testimonial-card">
+            <div>
+                <div class="rating">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </div>
+                <p class="quote-text">"Necesitaba una nueva instalación para un aire acondicionado. El electricista fue muy cuidadoso, limpio y terminó el trabajo a tiempo, sin dejar cables a la vista. Un 10."</p>
+            </div>
+            <div class="client-info">
+                <strong>Roberto S.</strong>
+                <span>Instalaciones Casa Habitación (Electricidad)</span>
+            </div>
+        </div>
+
+      </div>
+      
+      <div class="cta-review">
+        <h3>¿Ya eres cliente? ¡Déjanos tu opinión!</h3>
+        <p>Tu experiencia ayuda a otros a elegir servicios de calidad. Comparte cómo te fue con nuestros técnicos.</p>
+        <a href="contacto.html" class="primary" style="font-size: 18px; padding: 15px 30px;">
+            Escribir un Testimonio
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 10c.8 0 1.5-.7 1.5-1.5v-3c0-.8-.7-1.5-1.5-1.5H12L9.5 2h-4c-.8 0-1.5.7-1.5 1.5v4c0 .8.7 1.5 1.5 1.5h14z"></path><path d="M22 6H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h19c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"></path></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="container">
+      <p>© 2024 Microservicios Locales. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <div id="loginModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" aria-hidden="true">
+    <div class="modal-content" style="max-width: 450px;">
+        <span class="close-btn" id="closeLoginModal">×</span>
+        <h3 id="loginModalTitle" style="text-align: center;">Acceder al Panel</h3>
+        <p style="color: var(--muted); margin-bottom: 25px; text-align: center;">Selecciona tu tipo de cuenta para continuar.</p>
+
+        <div class="modal-tab-nav">
+            <button id="tabClient" class="active" data-tab="client">Cliente</button>
+            <button id="tabTechnician" data-tab="technician">Técnico</button>
+            <button id="tabAdmin" data-tab="admin">Admin</button>
+        </div>
+
+        <div id="client" class="tab-content active">
+            <form id="loginFormClient">
+                <div class="form-group">
+                    <label for="clientEmail">Email de Cliente</label>
+                    <input type="email" id="clientEmail" name="clientEmail" placeholder="tu.email@ejemplo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientPassword">Contraseña</label>
+                    <input type="password" id="clientPassword" name="clientPassword" required>
+                </div>
+                <button type="submit" class="primary" style="width: 100%; margin-bottom: 15px;">Iniciar Sesión</button>
+                <div style="text-align: center; font-size: 14px;">
+                    <a href="#" class="forgotPassword" style="color: var(--muted); margin-right: 15px;">¿Olvidaste tu contraseña?</a>
+                    <a href="#" id="registerLinkClient">Regístrate</a>
+                </div>
+            </form>
+        </div>
+
+        <div id="technician" class="tab-content">
+            <form id="loginFormTechnician">
+                <div class="form-group">
+                    <label for="techEmail">Email de Técnico</label>
+                    <input type="email" id="techEmail" name="techEmail" placeholder="tech.id@microservicios.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="techPassword">Contraseña de Técnico</label>
+                    <input type="password" id="techPassword" name="techPassword" required>
+                </div>
+                <button type="submit" class="primary" style="width: 100%; margin-bottom: 15px;">Acceder al Panel Técnico</button>
+                <div style="text-align: center; font-size: 14px;">
+                    <a href="#" class="forgotPassword" style="color: var(--muted);">¿Problemas para acceder?</a>
+                </div>
+            </form>
+        </div>
+
+        <div id="admin" class="tab-content">
+            <form id="loginFormAdmin">
+                <div class="form-group">
+                    <label for="adminEmail">Email de Administrador</label>
+                    <input type="email" id="adminEmail" name="adminEmail" placeholder="admin@microservicios.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Contraseña de Administrador</label>
+                    <input type="password" id="adminPassword" name="adminPassword" required>
+                </div>
+                <button type="submit" class="primary" style="width: 100%;">Acceder al Panel Admin</button>
+            </form>
+        </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================================
+    // LÓGICA DE NAVEGACIÓN (HAMBURGER Y DROPDOWNS)
+    // ==========================================================
+    // Lógica de Menú Hamburguesa
+    const hamb = document.getElementById('hamb');
+    const navLinks = document.getElementById('navLinks');
+    hamb.addEventListener('click', () => {
+        const isExpanded = hamb.getAttribute('aria-expanded') === 'true' || false;
+        hamb.setAttribute('aria-expanded', !isExpanded);
+        navLinks.classList.toggle('active');
+    });
+
+    // Lógica de Dropdown generalizada
+    document.querySelectorAll('.dropdown > a[data-dropdown-id]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        const menuId = btn.getAttribute('data-dropdown-id');
+        const menu = document.getElementById(menuId);
+
+        if (menu) {
+          const isExpanded = btn.getAttribute('aria-expanded') === 'true' || false;
+
+          document.querySelectorAll('.dropdown-content').forEach(otherMenu => {
+            if (otherMenu !== menu) {
+              otherMenu.style.display = 'none';
+              document.querySelector(`[data-dropdown-id="${otherMenu.id}"]`)?.setAttribute('aria-expanded', 'false');
+            }
+          });
+
+          btn.setAttribute('aria-expanded', !isExpanded);
+          menu.style.display = isExpanded ? 'none' : 'block';
+        }
+      });
+    });
+
+    // Lógica para cerrar el dropdown al hacer clic fuera (global)
+    document.addEventListener('click', (e) => {
+        document.querySelectorAll('.dropdown').forEach(dropdown => {
+            const btn = dropdown.querySelector('a[data-dropdown-id]');
+            const menu = dropdown.querySelector('.dropdown-content');
+
+            if (btn && menu && !dropdown.contains(e.target)) {
+                menu.style.display = 'none';
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+
+
+    // ==========================================================
+    // CÓDIGO AÑADIDO/CORREGIDO: LÓGICA DE MODAL DE ACCESO (LOGIN)
+    // ==========================================================
+    const loginModal = document.getElementById('loginModal');
+    const loginBtn = document.getElementById('loginBtn');
+    const closeLoginModal = document.getElementById('closeLoginModal');
+    const modalTabs = document.querySelectorAll('.modal-tab-nav button');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    // Función para abrir el modal
+    loginBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      loginModal.style.display = 'block';
+      loginModal.setAttribute('aria-hidden', 'false');
+      // Asegurar que la pestaña "Cliente" esté activa por defecto
+      document.getElementById('tabClient').click(); 
+      setTimeout(() => document.getElementById('clientEmail').focus(), 100);
+    });
+
+    // Función para cerrar el modal
+    function closeLogin() {
+      loginModal.style.display = 'none';
+      loginModal.setAttribute('aria-hidden', 'true');
+    }
+
+    closeLoginModal.addEventListener('click', closeLogin);
+    loginModal.addEventListener('click', e => { 
+        if (e.target === loginModal) closeLogin(); 
+    });
+
+    // Lógica de pestañas del modal
+    modalTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const targetTab = tab.getAttribute('data-tab');
+
+            // Remover 'active' de todas las pestañas y contenidos
+            modalTabs.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+
+            // Añadir 'active' a la pestaña y contenido seleccionados
+            tab.classList.add('active');
+            document.getElementById(targetTab).classList.add('active');
+            
+            // Enfocar el primer campo del formulario de la nueva pestaña
+            const firstInput = document.getElementById(targetTab).querySelector('input[type="email"], input[type="text"]');
+            if(firstInput) firstInput.focus();
+        });
+    });
+
+    // Simulación de envío de formularios de acceso
+    document.getElementById('loginFormClient').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('clientEmail').value;
+        alert(`Iniciando sesión como Cliente: ${email}\n(En producción, esto conectaría con tu backend de Clientes)`);
+        e.target.reset();
+        closeLogin();
+    });
+
+    document.getElementById('loginFormTechnician').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('techEmail').value;
+        alert(`Iniciando sesión como Técnico: ${email}\n(En producción, esto conectaría con tu backend de Técnicos)`);
+        e.target.reset();
+        closeLogin();
+    });
+
+    document.getElementById('loginFormAdmin').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('adminEmail').value;
+        alert(`Accediendo al Panel de Administración\nEmail: ${email}\n(En producción, esto conectaría con tu backend de Administradores)`);
+        e.target.reset();
+        closeLogin();
+    });
+    
+    // Simulación de enlaces de acción (olvidó contraseña, registro)
+    document.querySelectorAll('.forgotPassword').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Función de recuperación de contraseña (se implementaría una nueva vista o modal)');
+        });
+    });
+    document.getElementById('registerLinkClient')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Redirigiendo a la página de registro de Clientes (se implementaría una nueva vista)');
+    });
+  </script>
+</body>
+</html>

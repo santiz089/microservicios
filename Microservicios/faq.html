@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Microservicios Locales • Preguntas Frecuentes (FAQ)</title>
+  <meta name="description" content="Encuentra respuestas rápidas a las preguntas más comunes sobre nuestros servicios de informática, plomería, electricidad, horarios y cobertura."/>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       ESTILOS BASE (Copiados y adaptados)
+       =========================================
+    */
+    :root{
+      --accent: #0B61FF; /* Azul principal (Neutral/General) */
+      --accent-dark: #0950d0;
+      --success: #10B981;
+      --danger: #ef4444; 
+      --muted: #6B7280;
+      --bg: #0a0e1a;
+      --card: #131722;
+      --card-hover: #1a1f2e;
+      --text: #e5e7eb;
+      --text-bright: #ffffff;
+      --border: rgba(255,255,255,0.08);
+      --glow: rgba(11, 97, 255, 0.15); /* Resplandor azul */
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Estilos base */
+    *{ box-sizing: border-box; margin: 0; padding: 0; }
+    body{ background-color: var(--bg); color: var(--text); min-height: 100vh; }
+    h1, h2, h3{ color: var(--text-bright); line-height: 1.2; }
+    a{ color: var(--accent); text-decoration: none; transition: color 0.3s; }
+    a:hover{ color: var(--accent-dark); }
+    .container{ max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Botones y Formularios */
+    button, .btn, input[type="submit"]{
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .primary{
+        background-color: var(--accent);
+        color: var(--bg); /* Texto oscuro sobre fondo claro */
+    }
+    .primary:hover{
+        background-color: var(--accent-dark);
+        box-shadow: 0 4px 15px var(--glow);
+    }
+    .secondary{
+        background-color: var(--card);
+        color: var(--text);
+        border: 1px solid var(--border);
+    }
+    .secondary:hover{
+        background-color: var(--card-hover);
+        border-color: var(--accent);
+    }
+    
+    input:not([type="checkbox"]), textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--card);
+      color: var(--text);
+      font-size: 16px;
+      transition: border-color 0.3s;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+
+    /* Header y Navegación */
+    header{
+        background-color: rgba(10, 14, 26, 0.95);
+        backdrop-filter: blur(10px);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid var(--border);
+    }
+    nav{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+    }
+    .logo{
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--accent);
+    }
+    .nav-links{
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+    .nav-links a{
+        color: var(--text-bright);
+        font-weight: 500;
+        padding: 5px 0;
+        transition: color 0.3s, border-bottom 0.3s;
+    }
+    .nav-links a:hover{
+        color: var(--accent);
+    }
+    /* Estilo para resaltar la página activa */
+    .nav-links a.active-link, 
+    .nav-links .dropdown > a.active-link {
+        color: var(--accent);
+        font-weight: 700;
+        border-bottom: 2px solid var(--accent);
+    }
+    .nav-links .dropdown-content a.active-link {
+        color: var(--accent);
+        background-color: var(--bg);
+        font-weight: 600;
+    }
+    .hamburger{ display: none; background: none; border: none; color: var(--text-bright); padding: 5px; cursor: pointer; }
+
+    /* Dropdown Menus */
+    .dropdown {
+        position: relative;
+    }
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        min-width: 280px;
+        background-color: var(--card-hover);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+        border-radius: 6px;
+        padding: 8px 0;
+        z-index: 100;
+        top: calc(100% + 10px); 
+        left: -10px; 
+        border: 1px solid var(--border);
+    }
+    .dropdown-content a {
+        color: var(--text);
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        font-weight: 400;
+    }
+    .dropdown-content a:hover {
+        background-color: var(--bg);
+        color: var(--accent);
+    }
+
+    /* Contenido específico de esta página */
+    section{ padding: 80px 0; }
+    section h2{ font-size: 36px; text-align: center; margin-bottom: 40px; }
+
+    .faq-hero {
+        padding: 100px 0 60px;
+        text-align: center;
+        background: linear-gradient(to bottom, var(--card) 0%, var(--bg) 100%);
+    }
+    .faq-hero h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+        color: var(--text-bright);
+    }
+    .faq-hero p {
+        font-size: 20px;
+        color: var(--muted);
+        max-width: 800px;
+        margin: 0 auto 40px;
+    }
+    
+    /* Grid de Categorías y FAQ */
+    .faq-container {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 50px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+    
+    /* Navegación de Categorías */
+    .faq-nav {
+        background-color: var(--card);
+        padding: 20px;
+        border-radius: 12px;
+        height: fit-content;
+        border: 1px solid var(--border);
+    }
+    .faq-nav h3 {
+        font-size: 20px;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+    }
+    .faq-nav a {
+        display: block;
+        color: var(--text);
+        padding: 10px;
+        margin-bottom: 5px;
+        border-radius: 6px;
+        transition: background-color 0.3s, color 0.3s;
+    }
+    .faq-nav a:hover, .faq-nav a.active-category {
+        background-color: var(--accent);
+        color: var(--bg);
+        font-weight: 600;
+    }
+    
+    /* Estilos del Acordeón */
+    .accordion h3 {
+        font-size: 28px;
+        margin-top: 50px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 10px;
+        text-align: left;
+    }
+    .accordion-item {
+        margin-bottom: 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    .accordion-header {
+        background-color: var(--card);
+        padding: 18px 20px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        color: var(--text-bright);
+        transition: background-color 0.3s;
+    }
+    .accordion-header:hover {
+        background-color: var(--card-hover);
+    }
+    .accordion-header.active {
+        background-color: var(--accent-dark);
+        color: var(--text-bright);
+    }
+    .accordion-header svg {
+        transition: transform 0.3s;
+        width: 20px;
+        height: 20px;
+    }
+    .accordion-header.active svg {
+        transform: rotate(180deg);
+    }
+    .accordion-content {
+        background-color: var(--card-hover);
+        padding: 0 20px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+    }
+    .accordion-content.open {
+        max-height: 500px; /* Suficientemente grande para el contenido */
+        padding: 20px;
+    }
+    .accordion-content p {
+        line-height: 1.6;
+        color: var(--text);
+    }
+
+    /* ========================================================== */
+    /* INICIO DE ESTILOS AÑADIDOS PARA EL MODAL DE LOGIN */
+    /* ========================================================== */
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.8);
+        padding-top: 50px;
+    }
+    .modal-content {
+        background-color: var(--card);
+        margin: 5% auto;
+        padding: 30px;
+        border: 1px solid var(--border);
+        width: 90%;
+        max-width: 450px; /* Ajustado para un modal de login */
+        border-radius: 12px;
+        position: relative;
+    }
+    .close-btn {
+        color: var(--muted);
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+    .close-btn:hover,
+    .close-btn:focus {
+        color: var(--text-bright);
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .modal-content h3{ margin-bottom: 20px; }
+    
+    /* Estilos del modal de Login (Añadidos para el fix) */
+    .modal-tab-nav {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+    .modal-tab-nav button {
+        flex: 1;
+        padding: 12px 10px;
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-weight: 600;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        transition: border-color 0.3s, color 0.3s;
+    }
+    .modal-tab-nav button:hover {
+        color: var(--text-bright);
+    }
+    .modal-tab-nav button.active {
+        color: var(--accent);
+        border-bottom: 3px solid var(--accent);
+    }
+    .tab-content {
+        display: none;
+    }
+    .tab-content.active {
+        display: block;
+    }
+    .form-group {
+        margin-bottom: 20px;
+    }
+    .form-group label {
+        display: block; 
+        font-weight: 600; 
+        margin-bottom: 5px; 
+        color: var(--text-bright);
+    }
+    /* ========================================================== */
+    /* FIN DE ESTILOS AÑADIDOS PARA EL MODAL DE LOGIN */
+    /* ========================================================== */
+
+    /* Footer */
+    footer{
+        border-top: 1px solid var(--border);
+        padding: 30px 0;
+        text-align: center;
+        color: var(--muted);
+        margin-top: 40px;
+    }
+
+    /* Media Queries */
+    @media (max-width: 992px) {
+        .faq-container {
+            grid-template-columns: 1fr;
+        }
+        .faq-nav {
+            order: -1;
+            margin-bottom: 30px;
+        }
+        .faq-nav h3 {
+            display: none;
+        }
+        .faq-nav-links {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            overflow-x: auto;
+        }
+        .faq-nav a {
+            flex-shrink: 0;
+            text-align: center;
+            padding: 8px 15px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        /* Navegación Móvil */
+        .hamburger{ display: block; }
+        .nav-links{
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 67px;
+            right: 0;
+            left: 0;
+            background-color: var(--bg);
+            border-top: 1px solid var(--border);
+            padding: 20px 0;
+            align-items: flex-start;
+            z-index: 999;
+        }
+        .nav-links.active{ display: flex; }
+        .nav-links a, .nav-links button{
+            width: 100%;
+            padding: 10px 20px;
+            text-align: left;
+        }
+        .nav-links button{ margin-top: 10px; }
+
+        .dropdown { width: 100%; }
+        .dropdown > a { padding: 10px 20px; width: 100%; }
+        .dropdown-content {
+            position: static; 
+            width: 90%;
+            margin: 0 auto 10px;
+            box-shadow: none;
+            background-color: var(--card); 
+        }
+        .dropdown-content a {
+            padding-left: 30px; 
+        }
+
+        /* Contenido */
+        .faq-hero h1{ font-size: 36px; }
+        .accordion h3 {
+            font-size: 24px;
+        }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+        <nav role="navigation" aria-label="Menú principal">
+            <div class="logo">Microservicios Locales</div>
+            <div class="nav-links" id="navLinks" role="menu">
+                <a href="index.html" role="menuitem">Inicio</a>
+
+                <div class="dropdown">
+                    <a href="servicios.html" data-dropdown-id="servicesMenu" aria-expanded="false" role="button" aria-controls="servicesMenu" style="display:flex;align-items:center;gap:5px;">
+                        Servicios
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </a>
+                    <div class="dropdown-content" id="servicesMenu" aria-hidden="true" role="menu">
+                        <a href="servicios/reparacion_hardware.html" role="menuitem">Reparación de Hardware</a>
+                        <a href="servicios/mantenimiento_preventivo.html" role="menuitem">Mantenimiento Preventivo</a>
+                        <a href="servicios/formateos.html" role="menuitem">Formateos</a>
+                        <a href="servicios/limpieza_virus.html" role="menuitem">Limpieza de Virus</a>
+                        <a href="servicios/instalacion_software.html" role="menuitem">Instalación de Software</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="plomeria.html" data-dropdown-id="plomeriaMenu" aria-expanded="false" role="button" aria-controls="plomeriaMenu" style="display:flex;align-items:center;gap:5px;">
+                        Plomería
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </a>
+                    <div class="dropdown-content" id="plomeriaMenu" aria-hidden="true" role="menu">
+                        <a href="plomeria/fugas.html" role="menuitem">Fugas</a>
+                        <a href="plomeria/instalacion_tuberia.html" role="menuitem">Instalación y Reparación de Tubería</a>
+                        <a href="plomeria/mantenimiento_general.html" role="menuitem">Mantenimiento General</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="electricidad.html" data-dropdown-id="electricidadMenu" aria-expanded="false" role="button" aria-controls="electricidadMenu" style="display:flex;align-items:center;gap:5px;">
+                        Electricidad
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </a>
+                    <div class="dropdown-content" id="electricidadMenu" aria-hidden="true" role="menu">
+                        <a href="electricidad/instalaciones_casa.html" role="menuitem">Instalaciones Casa Habitación</a>
+                        <a href="electricidad/cortos_fallas.html" role="menuitem">Cortos/Fallas Eléctricas</a>
+                        <a href="electricidad/diagnostico.html" role="menuitem">Diagnóstico</a>
+                    </div>
+                </div>
+
+                <a href="nosotros.html" role="menuitem">Nosotros</a>
+                <a href="solicitar_servicio.html" role="menuitem">Solicitar servicio</a>
+                <a href="ubicacion.html" role="menuitem">Ubicacion</a>
+                <a href="contacto.html" role="menuitem">Contacto</a>
+                <a href="testimonios.html" role="menuitem">Testimonios</a>
+                <a href="faq.html" role="menuitem" class="active-link">Preguntas frecuentes</a>
+                <a href="consejos.html" role="menuitem">Consejos</a>
+
+                <button id="loginBtn" class="secondary" role="menuitem">Acceder</button>
+            </div>
+            <button class="hamburger" id="hamb" aria-label="Abrir menú" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </nav>
+    </div>
+  </header>
+  <section class="faq-hero">
+    <div class="container">
+      <h1>Preguntas Frecuentes</h1>
+      <p>Todo lo que necesitas saber sobre cómo trabajamos, nuestros precios, horarios y áreas de cobertura.</p>
+    </div>
+  </section>
+  
+  <hr style="border-color: var(--border); margin: 0;"/>
+
+  <section id="faq-content">
+    <div class="container">
+        <div class="faq-container">
+            
+            <div class="faq-nav">
+                <h3>Categorías</h3>
+                <div class="faq-nav-links">
+                    <a href="#general" class="active-category">Generales</a>
+                    <a href="#informatica">Informática</a>
+                    <a href="#plomeria">Plomería</a>
+                    <a href="#electricidad">Electricidad</a>
+                </div>
+            </div>
+
+            <div class="accordion">
+
+                <h3 id="general">Generales</h3>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" tabindex="0">
+                        <span>¿Qué tipo de servicios ofrecen?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Ofrecemos una gama completa de servicios técnicos locales, divididos en tres áreas principales: <strong>Informática</strong> (reparación de hardware, software, limpieza de virus), <strong>Plomería</strong> (fugas, instalación de tubería, mantenimiento) y <strong>Electricidad</strong> (cortos, fallas, nuevas instalaciones).</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" tabindex="0">
+                        <span>¿Cuál es su horario de atención? ¿Atienden emergencias?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Nuestro horario regular para citas y servicios no urgentes es de Lunes a Viernes de 9:00 a 18:00. **Sí, atendemos emergencias 24/7** para servicios de Plomería y Electricidad que pongan en riesgo la seguridad o la propiedad. Para emergencias, llámanos directamente al <a href="tel:+525512345678">+52 55 1234 5678</a>.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" tabindex="0">
+                        <span>¿Cómo puedo solicitar una cotización?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Puedes solicitar una cotización de tres maneras: 
+                          <ol>
+                            <li>Usando el formulario en nuestra página de <a href="contacto.html">Contacto</a>.</li>
+                            <li>Llamando a nuestra línea de atención en horario de oficina.</li>
+                            <li>Utilizando el botón "Solicitar servicio" en la navegación superior (para diagnósticos y servicios simples).</li>
+                          </ol>
+                        </p>
+                    </div>
+                </div>
+                
+                <h3 id="informatica">Informática</h3>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" tabindex="0">
+                        <span>¿Reparan laptops y PC de escritorio de cualquier marca?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Sí, reparamos equipos de todas las marcas (Dell, HP, Lenovo, Apple, etc.) y sistemas operativos (Windows, macOS). Nuestros servicios cubren desde la sustitución de pantallas y discos duros, hasta problemas de sobrecalentamiento y fallas de software.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header" tabindex="0">
+                        <span>¿Hacen servicio a domicilio para informática?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="accordion-content">
+                        <p>El diagnóstico inicial y la mayoría de los problemas de software (virus, lentitud, configuración) pueden realizarse a domicilio o de forma remota. Sin embargo, las reparaciones de hardware complejas o que requieran piezas específicas se realizan en nuestro taller para asegurar un entorno controlado.</p>
+                    </div>
+                </div>
+
+                <h3 id="plomeria">Plomería</h3>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" tabindex="0">
+                        <span>¿Qué tipos de fugas reparan?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Reparamos fugas visibles (grifos, inodoros, tuberías expuestas) y fugas ocultas (dentro de paredes o pisos) utilizando equipo de detección especializado para minimizar daños a su propiedad. También reparamos fugas de gas con técnicos certificados.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header" tabindex="0">
+                        <span>¿Hacen instalaciones de calentadores de agua (boilers)?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Sí, instalamos, reparamos y damos mantenimiento a todo tipo de calentadores de agua (gas, eléctricos, solares). También ofrecemos asesoría para elegir el equipo más eficiente para tu hogar o negocio.</p>
+                    </div>
+                </div>
+
+                <h3 id="electricidad">Electricidad</h3>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" tabindex="0">
+                        <span>Tengo un corte de luz en una parte de la casa, ¿vienen a revisarlo?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="accordion-content">
+                        <p>¡Por supuesto! Nuestro servicio de Diagnóstico de Fallas Eléctricas está diseñado para resolver exactamente ese problema. Enviamos un electricista para localizar la causa del corto circuito, falla de tierra o sobrecarga, y lo reparamos de inmediato.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" tabindex="0">
+                        <span>¿Hacen instalaciones para aires acondicionados y equipos pesados?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Sí. Realizamos instalaciones de circuitos dedicados y acometidas especiales para equipos de alto consumo como aires acondicionados, bombas de calor, estufas eléctricas y maquinaria ligera, garantizando que cumplen con las normativas de seguridad.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="cta-review" style="text-align: center; padding: 60px 20px; background-color: var(--card); border-radius: 12px; border: 1px solid var(--border); margin-top: 60px;">
+          <h3 style="font-size: 32px; margin-bottom: 15px; color: var(--accent);">¿No encuentras tu pregunta?</h3>
+          <p style="font-size: 18px; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; color: var(--text);">Contáctanos directamente y uno de nuestros especialistas te responderá personalmente.</p>
+          <a href="contacto.html" class="primary" style="font-size: 18px; padding: 15px 30px;">
+              Contactar Ahora
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </a>
+        </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="container">
+      <p>© 2024 Microservicios Locales. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <div id="loginModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" aria-hidden="true">
+    <div class="modal-content">
+      <span class="close-btn" id="closeLoginModal">×</span>
+      <h3 id="loginModalTitle" style="text-align: center;">Acceder al Panel</h3>
+      <p style="color: var(--muted); margin-bottom: 25px; text-align: center;">Selecciona tu tipo de cuenta para continuar.</p>
+      <div class="modal-tab-nav">
+        <button id="tabClient" class="active" data-tab="client">Cliente</button>
+        <button id="tabTechnician" data-tab="technician">Técnico</button>
+        <button id="tabAdmin" data-tab="admin">Admin</button>
+      </div>
+      <div id="client" class="tab-content active">
+        <form id="loginFormClient">
+          <div class="form-group">
+            <label for="clientEmail">Email de Cliente</label>
+            <input type="email" id="clientEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="clientPassword">Contraseña</label>
+            <input type="password" id="clientPassword" name="password" required>
+          </div>
+          <button type="submit" class="primary" style="width: 100%; justify-content: center; padding: 12px 20px;">Acceder como Cliente</button>
+          <p style="text-align: center; margin-top: 15px;"><a href="#" class="forgotPassword" style="font-size: 14px;">¿Olvidaste tu contraseña?</a></p>
+          <p style="text-align: center; margin-top: 15px; border-top: 1px solid var(--border); padding-top: 15px;"><a href="#" id="registerLinkClient">¿Aún no tienes cuenta? Regístrate aquí</a></p>
+        </form>
+      </div>
+      <div id="technician" class="tab-content">
+        <form id="loginFormTechnician">
+          <div class="form-group">
+            <label for="techEmail">Email de Técnico</label>
+            <input type="email" id="techEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="techPassword">Contraseña</label>
+            <input type="password" id="techPassword" name="password" required>
+          </div>
+          <button type="submit" class="secondary" style="width: 100%; justify-content: center; padding: 12px 20px;">Acceder como Técnico</button>
+          <p style="text-align: center; margin-top: 15px;"><a href="#" class="forgotPassword" style="font-size: 14px;">¿Olvidaste tu contraseña?</a></p>
+        </form>
+      </div>
+      <div id="admin" class="tab-content">
+        <form id="loginFormAdmin">
+          <div class="form-group">
+            <label for="adminEmail">Email de Administrador</label>
+            <input type="email" id="adminEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="adminCode">Código de Acceso Único</label>
+            <input type="password" id="adminCode" name="code" required>
+          </div>
+          <button type="submit" class="secondary" style="width: 100%; justify-content: center; padding: 12px 20px; background-color: var(--danger);">Acceder como Admin</button>
+          <p style="text-align: center; margin-top: 15px; color: var(--muted); font-size: 14px;">Solo para personal autorizado.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script>
+    // ==========================================================
+    // LÓGICA DE NAVEGACIÓN (HAMBURGER Y DROPDOWNS)
+    // ==========================================================
+    const hamb = document.getElementById('hamb');
+    const navLinks = document.getElementById('navLinks');
+    hamb.addEventListener('click', () => {
+        const isExpanded = hamb.getAttribute('aria-expanded') === 'true' || false;
+        hamb.setAttribute('aria-expanded', !isExpanded);
+        navLinks.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.dropdown > a[data-dropdown-id]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const menuId = btn.getAttribute('data-dropdown-id');
+        const menu = document.getElementById(menuId);
+        if (menu) {
+          const isExpanded = btn.getAttribute('aria-expanded') === 'true' || false;
+          document.querySelectorAll('.dropdown-content').forEach(otherMenu => {
+            if (otherMenu !== menu) {
+              otherMenu.style.display = 'none';
+              document.querySelector(`[data-dropdown-id="${otherMenu.id}"]`)?.setAttribute('aria-expanded', 'false');
+            }
+          });
+          btn.setAttribute('aria-expanded', !isExpanded);
+          menu.style.display = isExpanded ? 'none' : 'block';
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+        document.querySelectorAll('.dropdown').forEach(dropdown => {
+            const btn = dropdown.querySelector('a[data-dropdown-id]');
+            const menu = dropdown.querySelector('.dropdown-content');
+            if (btn && menu && !dropdown.contains(e.target)) {
+                menu.style.display = 'none';
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+
+
+    // ==========================================================
+    // LÓGICA DEL ACORDEÓN DE PREGUNTAS FRECUENTES
+    // ==========================================================
+    document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', () => {
+            const content = header.nextElementSibling;
+            const isOpen = content.classList.contains('open');
+
+            // Cierra todos los contenidos (comportamiento de acordeón)
+            document.querySelectorAll('.accordion-content').forEach(c => {
+                c.classList.remove('open');
+                c.style.maxHeight = 0;
+                c.previousElementSibling.classList.remove('active');
+            });
+
+            // Abre el contenido seleccionado si no estaba abierto
+            if (!isOpen) {
+                content.classList.add('open');
+                header.classList.add('active');
+                // Esto es un truco para que la animación funcione correctamente:
+                // Se asigna un max-height lo suficientemente grande para cubrir todo el contenido
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        });
+    });
+
+
+    // ==========================================================
+    // LÓGICA DE NAVEGACIÓN DE CATEGORÍAS (Scroll suave)
+    // ==========================================================
+    document.querySelectorAll('.faq-nav-links a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = e.target.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+
+            if (targetElement) {
+                // Scroll suave
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start' 
+                });
+
+                // Actualizar clase activa en la navegación de categorías
+                document.querySelectorAll('.faq-nav-links a').forEach(a => a.classList.remove('active-category'));
+                e.target.classList.add('active-category');
+
+                // Opcional: abrir el primer acordeón de la categoría
+                const firstAccordion = targetElement.nextElementSibling.querySelector('.accordion-item .accordion-header');
+                if (firstAccordion && !firstAccordion.classList.contains('active')) {
+                    // Cierra todos los demás
+                    document.querySelectorAll('.accordion-content').forEach(c => {
+                        c.classList.remove('open');
+                        c.style.maxHeight = 0;
+                        c.previousElementSibling.classList.remove('active');
+                    });
+                    
+                    // Abre el primero de la categoría
+                    firstAccordion.classList.add('active');
+                    const firstContent = firstAccordion.nextElementSibling;
+                    firstContent.classList.add('open');
+                    firstContent.style.maxHeight = firstContent.scrollHeight + "px";
+                }
+            }
+        });
+    });
+    
+    // Al cargar, marcamos la primera categoría como activa si es móvil/tablet
+    document.addEventListener('DOMContentLoaded', () => {
+        const firstLink = document.querySelector('.faq-nav-links a');
+        if (firstLink) {
+            firstLink.classList.add('active-category');
+        }
+    });
+
+
+    // ==========================================================
+    // CÓDIGO AÑADIDO/CORREGIDO: LÓGICA DE MODAL DE ACCESO (LOGIN)
+    // Se reemplaza la lógica simple por la de pestañas
+    // ==========================================================
+    const loginModal = document.getElementById('loginModal');
+    const loginBtn = document.getElementById('loginBtn');
+    const closeLoginModal = document.getElementById('closeLoginModal');
+    const tabButtons = document.querySelectorAll('.modal-tab-nav button');
+
+    // Lógica de Abrir/Cerrar Modal
+    loginBtn?.addEventListener('click', () => {
+        if (loginModal) {
+            loginModal.style.display = 'block';
+            loginModal.setAttribute('aria-hidden', 'false');
+            
+            // Asegura que la pestaña inicial (Cliente) esté activa
+            document.getElementById('client').classList.add('active'); 
+            document.getElementById('tabClient').classList.add('active');
+            document.getElementById('technician').classList.remove('active');
+            document.getElementById('admin').classList.remove('active');
+            document.getElementById('tabTechnician').classList.remove('active');
+            document.getElementById('tabAdmin').classList.remove('active');
+
+            setTimeout(() => document.getElementById('clientEmail').focus(), 100);
+        }
+    });
+
+    closeLoginModal?.addEventListener('click', () => {
+        if (loginModal) {
+            loginModal.style.display = 'none';
+            loginModal.setAttribute('aria-hidden', 'true');
+        }
+    });
+
+    loginModal?.addEventListener('click', e => {
+        if (e.target === loginModal) {
+            loginModal.style.display = 'none';
+            loginModal.setAttribute('aria-hidden', 'true');
+        }
+    });
+
+    // Lógica de Pestañas
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const targetTab = button.getAttribute('data-tab');
+
+            // Desactivar todas las pestañas y contenidos
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            // Activar la pestaña y contenido seleccionados
+            button.classList.add('active');
+            document.getElementById(targetTab).classList.add('active');
+        });
+    });
+
+    // Lógica de Formularios (Simulación de Envío)
+    document.getElementById('loginFormClient')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('clientEmail').value;
+        alert(`Iniciando sesión como Cliente: ${email}\n(En producción, esto conectaría con tu backend de Clientes)`);
+        e.target.reset();
+        loginModal.style.display = 'none';
+    });
+
+    document.getElementById('loginFormTechnician')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('techEmail').value;
+        alert(`Iniciando sesión como Técnico: ${email}\n(En producción, esto conectaría con tu backend de Técnicos)`);
+        e.target.reset();
+        loginModal.style.display = 'none';
+    });
+
+    document.getElementById('loginFormAdmin')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('adminEmail').value;
+        alert(`Accediendo al Panel de Administración\nEmail: ${email}\n(En producción, esto conectaría con tu backend de Administradores)`);
+        e.target.reset();
+        loginModal.style.display = 'none';
+    });
+    
+    // Simulación de enlaces de acción (olvidó contraseña, registro)
+    document.querySelectorAll('.forgotPassword').forEach(link => {
+        link.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Función de recuperación de contraseña (se implementaría una nueva vista o modal)');
+        });
+    });
+
+    document.getElementById('registerLinkClient')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Redirigiendo a la página de registro de Clientes (se implementaría una nueva vista)');
+    });
+  </script>
+</body>
+</html>

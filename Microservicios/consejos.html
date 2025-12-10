@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Microservicios Locales • Consejos y Guías Técnicas</title>
+  <meta name="description" content="Aprende con nuestros consejos de expertos sobre mantenimiento preventivo de computadoras, plomería y seguridad eléctrica en el hogar."/>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       ESTILOS BASE (Copiados y adaptados)
+       =========================================
+    */
+    :root{
+      --accent: #0B61FF; /* Azul principal (Neutral/General) */
+      --accent-dark: #0950d0;
+      --success: #10B981;
+      --danger: #ef4444; 
+      --muted: #6B7280;
+      --bg: #0a0e1a;
+      --card: #131722;
+      --card-hover: #1a1f2e;
+      --text: #e5e7eb;
+      --text-bright: #ffffff;
+      --border: rgba(255,255,255,0.08);
+      --glow: rgba(11, 97, 255, 0.15);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Estilos base */
+    *{ box-sizing: border-box; margin: 0; padding: 0; }
+    body{ background-color: var(--bg); color: var(--text); min-height: 100vh; }
+    h1, h2, h3{ color: var(--text-bright); line-height: 1.2; }
+    a{ color: var(--accent); text-decoration: none; transition: color 0.3s; }
+    a:hover{ color: var(--accent-dark); }
+    .container{ max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Botones y Formularios */
+    button, .btn, input[type="submit"]{
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .primary{
+        background-color: var(--accent);
+        color: var(--text-bright);
+    }
+    .primary:hover{
+        background-color: var(--accent-dark);
+        box-shadow: 0 4px 15px var(--glow);
+    }
+    .secondary{
+        background-color: var(--card);
+        color: var(--text);
+        border: 1px solid var(--border);
+    }
+    .secondary:hover{
+        background-color: var(--card-hover);
+        border-color: var(--accent);
+    }
+
+    input:not([type="checkbox"]), textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--card);
+      color: var(--text);
+      font-size: 16px;
+      transition: border-color 0.3s;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Header y Navegación */
+    header{
+        background-color: rgba(10, 14, 26, 0.95);
+        backdrop-filter: blur(10px);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid var(--border);
+    }
+    nav{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+    }
+    .logo{
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--accent);
+    }
+    .nav-links{
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+    .nav-links a{
+        color: var(--text-bright);
+        font-weight: 500;
+        padding: 5px 0;
+        transition: color 0.3s, border-bottom 0.3s;
+    }
+    .nav-links a:hover{
+        color: var(--accent);
+    }
+    /* Estilo para resaltar la página activa */
+    .nav-links a.active-link, 
+    .nav-links .dropdown > a.active-link {
+        color: var(--accent);
+        font-weight: 700;
+        border-bottom: 2px solid var(--accent);
+    }
+    .nav-links .dropdown-content a.active-link {
+        color: var(--accent);
+        background-color: var(--bg);
+        font-weight: 600;
+    }
+    .hamburger{ display: none; background: none; border: none; color: var(--text-bright); padding: 5px; cursor: pointer; }
+
+    /* Dropdown Menus */
+    .dropdown {
+        position: relative;
+    }
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        min-width: 240px;
+        background-color: var(--card-hover);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+        border-radius: 6px;
+        padding: 8px 0;
+        z-index: 100;
+        top: calc(100% + 10px); 
+        left: -10px; 
+        border: 1px solid var(--border);
+    }
+    .dropdown-content a {
+        color: var(--text);
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        font-weight: 400;
+    }
+    .dropdown-content a:hover {
+        background-color: var(--bg);
+        color: var(--accent);
+    }
+
+    /* Contenido de Consejos */
+    .hero {
+        padding: 80px 0;
+        text-align: center;
+        background: radial-gradient(circle at center, var(--glow) 0%, transparent 40%);
+    }
+    .hero h1 {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+    .hero p {
+        font-size: 20px;
+        color: var(--muted);
+        max-width: 800px;
+        margin: 0 auto 30px;
+    }
+
+    .tip-category-nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 50px;
+    }
+    .tip-category-nav button {
+        background-color: var(--card);
+        color: var(--text);
+        border: 1px solid var(--border);
+        padding: 10px 20px;
+        border-radius: 25px;
+    }
+    .tip-category-nav button.active, .tip-category-nav button:hover {
+        background-color: var(--accent);
+        color: var(--text-bright);
+        border-color: var(--accent);
+    }
+    
+    .tip-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 50px;
+    }
+
+    .tip-card {
+        background-color: var(--card);
+        padding: 30px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .tip-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+    .tip-card h3 {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+    .tip-card p {
+        color: var(--text);
+        margin-bottom: 15px;
+    }
+    .tip-card .tip-meta {
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    /* Footer */
+    footer{
+        border-top: 1px solid var(--border);
+        padding: 30px 0;
+        text-align: center;
+        color: var(--muted);
+        margin-top: 40px;
+    }
+    
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.8);
+        padding-top: 50px;
+    }
+    .modal-content {
+        background-color: var(--card);
+        margin: 5% auto;
+        padding: 30px;
+        border: 1px solid var(--border);
+        width: 90%;
+        max-width: 500px;
+        border-radius: 12px;
+        position: relative;
+    }
+    .close-btn {
+        color: var(--muted);
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+    .close-btn:hover,
+    .close-btn:focus {
+        color: var(--text-bright);
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .modal-content h3{ margin-bottom: 20px; }
+    
+    /* Estilos del modal de Login (Añadidos para el fix) */
+    .modal-tab-nav {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+    .modal-tab-nav button {
+        flex: 1;
+        padding: 12px 10px;
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-weight: 600;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        transition: border-color 0.3s, color 0.3s;
+    }
+    .modal-tab-nav button:hover {
+        color: var(--text-bright);
+    }
+    .modal-tab-nav button.active {
+        color: var(--accent);
+        border-bottom: 3px solid var(--accent);
+    }
+    .tab-content {
+        display: none;
+    }
+    .tab-content.active {
+        display: block;
+    }
+    .form-group {
+        margin-bottom: 20px;
+    }
+    .form-group label {
+        display: block; 
+        font-weight: 600; 
+        margin-bottom: 5px; 
+        color: var(--text-bright);
+    }
+
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+        /* Navegación Móvil */
+        .hamburger{ display: block; }
+        .nav-links{
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 67px;
+            right: 0;
+            left: 0;
+            background-color: var(--bg);
+            border-top: 1px solid var(--border);
+            padding: 20px 0;
+            align-items: flex-start;
+            z-index: 999;
+        }
+        .nav-links.active{ display: flex; }
+        .nav-links a, .nav-links button{
+            width: 100%;
+            padding: 10px 20px;
+            text-align: left;
+        }
+        .nav-links button{ margin-top: 10px; }
+
+        .dropdown { width: 100%; }
+        .dropdown > a { padding: 10px 20px; width: 100%; }
+        .dropdown-content {
+            position: static; 
+            width: 90%;
+            margin: 0 auto 10px;
+            box-shadow: none;
+            background-color: var(--card); 
+        }
+        .dropdown-content a {
+            padding-left: 30px; 
+        }
+
+        /* Contenido */
+        .hero h1{ font-size: 36px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+        <nav role="navigation" aria-label="Menú principal">
+            <div class="logo">Microservicios Locales</div>
+            <div class="nav-links" id="navLinks" role="menu">
+                <a href="./index.html" role="menuitem">Inicio</a> 
+                <div class="dropdown">
+                    <a href="./servicios/reparacion_hardware.html" data-dropdown-id="servicesMenu" aria-expanded="false" role="button" aria-controls="servicesMenu" style="display:flex;align-items:center;gap:5px;">
+                        Servicios
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </a>
+                    <div class="dropdown-content" id="servicesMenu" aria-hidden="true" role="menu">
+                        <a href="./servicios/reparacion_hardware.html" role="menuitem">Reparación de Hardware</a>
+                        <a href="./servicios/mantenimiento_preventivo.html" role="menuitem">Mantenimiento Preventivo</a>
+                        <a href="./servicios/formateos.html" role="menuitem">Formateos</a>
+                        <a href="./servicios/limpieza_virus.html" role="menuitem">Limpieza de Virus</a>
+                        <a href="./servicios/instalacion_software.html" role="menuitem">Instalación de Software</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="./plomeria/mantenimiento_general.html" data-dropdown-id="plomeriaMenu" aria-expanded="false" role="button" aria-controls="plomeriaMenu" style="display:flex;align-items:center;gap:5px;">
+                        Plomería
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </a>
+                    <div class="dropdown-content" id="plomeriaMenu" aria-hidden="true" role="menu">
+                        <a href="./plomeria/fugas.html" role="menuitem">Fugas</a>
+                        <a href="./plomeria/instalacion_tuberia.html" role="menuitem">Instalación y Reparación de Tubería</a>
+                        <a href="./plomeria/mantenimiento_general.html" role="menuitem">Mantenimiento General</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="./electricidad/diagnostico.html" data-dropdown-id="electricidadMenu" aria-expanded="false" role="button" aria-controls="electricidadMenu" style="display:flex;align-items:center;gap:5px;">
+                        Electricidad
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </a>
+                    <div class="dropdown-content" id="electricidadMenu" aria-hidden="true" role="menu">
+                        <a href="./electricidad/instalaciones_casa.html" role="menuitem">Instalaciones Casa Habitación</a>
+                        <a href="./electricidad/cortos_fallas.html" role="menuitem">Cortos/Fallas Eléctricas</a>
+                        <a href="./electricidad/diagnostico.html" role="menuitem">Diagnóstico</a>
+                    </div>
+                </div>
+
+                <a href="./nosotros.html" role="menuitem">Nosotros</a>
+                <a href="./solicitar_servicio.html" role="menuitem">Solicitar servicio</a>
+                <a href="./ubicacion.html" role="menuitem">Ubicacion</a>
+                <a href="./contacto.html" role="menuitem">Contacto</a>
+                <a href="./testimonios.html" role="menuitem">Testimonios</a>
+                <a href="./faq.html" role="menuitem">Preguntas frecuentes</a>
+                <a href="./consejos.html" role="menuitem" class="active-link">Consejos</a>
+
+                <button id="loginBtn" class="secondary" role="menuitem">Acceder</button>
+            </div>
+            <button class="hamburger" id="hamb" aria-label="Abrir menú" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Consejos de Expertos y Guías Técnicas</h1>
+      <p>Mantenimiento preventivo, solución de problemas menores y seguridad en el hogar. Aprende de nuestros técnicos certificados.</p>
+      
+      <div class="tip-category-nav">
+          <button class="active" data-category="all">Todos</button>
+          <button data-category="informatica">Informática</button>
+          <button data-category="plomeria">Plomería</button>
+          <button data-category="electricidad">Electricidad</button>
+      </div>
+
+      <div class="tip-grid">
+          <div class="tip-card" data-category="informatica">
+              <h3>Cómo limpiar tu PC para mejorar la velocidad</h3>
+              <p>Una guía paso a paso para liberar espacio en disco, desinstalar programas inútiles y optimizar el inicio de tu sistema operativo.</p>
+              <div class="tip-meta">Informática | 5 min de lectura</div>
+          </div>
+          <div class="tip-card" data-category="plomeria">
+              <h3>Detectar y reparar una fuga menor</h3>
+              <p>Consejos rápidos para identificar la fuente de una pequeña gotera y las herramientas básicas que puedes usar para repararla temporalmente.</p>
+              <div class="tip-meta">Plomería | 3 min de lectura</div>
+          </div>
+          <div class="tip-card" data-category="electricidad">
+              <h3>Seguridad Eléctrica: ¿Qué hacer ante un corto?</h3>
+              <p>La guía esencial para saber cómo actuar de manera segura ante un cortocircuito, localizar el fusible afectado y evitar riesgos mayores.</p>
+              <div class="tip-meta">Electricidad | 4 min de lectura</div>
+          </div>
+          <div class="tip-card" data-category="informatica">
+              <h3>La importancia del Respaldo en la Nube</h3>
+              <p>Por qué deberías usar servicios en la nube para guardar tus archivos más importantes y cómo te protege ante fallas de hardware.</p>
+              <div class="tip-meta">Informática | 6 min de lectura</div>
+          </div>
+          <div class="tip-card" data-category="plomeria">
+              <h3>Mantenimiento Preventivo de Tuberías</h3>
+              <p>Evita obstrucciones y malos olores con estos sencillos trucos de limpieza y mantenimiento de desagües que puedes hacer mensualmente.</p>
+              <div class="tip-meta">Plomería | 3 min de lectura</div>
+          </div>
+          <div class="tip-card" data-category="electricidad">
+              <h3>Reemplazo de un Enchufe Dañado</h3>
+              <p>Instrucciones de seguridad y el procedimiento correcto para cambiar un tomacorriente o interruptor que ya no funciona o está roto.</p>
+              <div class="tip-meta">Electricidad | 7 min de lectura</div>
+          </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2024 Microservicios Locales. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <div id="loginModal" class="modal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.8); padding-top: 50px;" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" aria-hidden="true">
+    <div class="modal-content" style="background-color: var(--card); margin: 5% auto; padding: 30px; border: 1px solid var(--border); width: 90%; max-width: 450px; border-radius: 12px; position: relative;">
+      <span class="close-btn" id="closeLoginModal" style="color: var(--muted); float: right; font-size: 28px; font-weight: bold; cursor: pointer;">×</span>
+      <h3 id="loginModalTitle" style="text-align: center;">Acceder al Panel</h3>
+      <p style="color: var(--muted); margin-bottom: 25px; text-align: center;">Selecciona tu tipo de cuenta para continuar.</p>
+      <div class="modal-tab-nav">
+        <button id="tabClient" class="active" data-tab="client">Cliente</button>
+        <button id="tabTechnician" data-tab="technician">Técnico</button>
+        <button id="tabAdmin" data-tab="admin">Admin</button>
+      </div>
+      <div id="client" class="tab-content active">
+        <form id="loginFormClient">
+          <div class="form-group">
+            <label for="clientEmail">Email de Cliente</label>
+            <input type="email" id="clientEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="clientPassword">Contraseña</label>
+            <input type="password" id="clientPassword" name="password" required>
+          </div>
+          <button type="submit" class="primary" style="width: 100%; justify-content: center; padding: 12px 20px;">Acceder como Cliente</button>
+          <p style="text-align: center; margin-top: 15px;"><a href="#" class="forgotPassword" style="font-size: 14px;">¿Olvidaste tu contraseña?</a></p>
+          <p style="text-align: center; margin-top: 15px; border-top: 1px solid var(--border); padding-top: 15px;"><a href="#" id="registerLinkClient">¿Aún no tienes cuenta? Regístrate aquí</a></p>
+        </form>
+      </div>
+      <div id="technician" class="tab-content">
+        <form id="loginFormTechnician">
+          <div class="form-group">
+            <label for="techEmail">Email de Técnico</label>
+            <input type="email" id="techEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="techPassword">Contraseña</label>
+            <input type="password" id="techPassword" name="password" required>
+          </div>
+          <button type="submit" class="secondary" style="width: 100%; justify-content: center; padding: 12px 20px;">Acceder como Técnico</button>
+          <p style="text-align: center; margin-top: 15px;"><a href="#" class="forgotPassword" style="font-size: 14px;">¿Olvidaste tu contraseña?</a></p>
+        </form>
+      </div>
+      <div id="admin" class="tab-content">
+        <form id="loginFormAdmin">
+          <div class="form-group">
+            <label for="adminEmail">Email de Administrador</label>
+            <input type="email" id="adminEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="adminCode">Código de Acceso Único</label>
+            <input type="password" id="adminCode" name="code" required>
+          </div>
+          <button type="submit" class="secondary" style="width: 100%; justify-content: center; padding: 12px 20px; background-color: var(--danger);">Acceder como Admin</button>
+          <p style="text-align: center; margin-top: 15px; color: var(--muted); font-size: 14px;">Solo para personal autorizado.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script>
+    // ==========================================================
+    // LÓGICA DE NAVEGACIÓN (HAMBURGER Y DROPDOWNS)
+    // ==========================================================
+    // Lógica de Menú Hamburguesa
+    const hamb = document.getElementById('hamb');
+    const navLinks = document.getElementById('navLinks');
+    hamb.addEventListener('click', () => {
+        const isExpanded = hamb.getAttribute('aria-expanded') === 'true' || false;
+        hamb.setAttribute('aria-expanded', !isExpanded);
+        navLinks.classList.toggle('active');
+    });
+
+    // Lógica de Dropdown generalizada
+    document.querySelectorAll('.dropdown > a[data-dropdown-id]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        const menuId = btn.getAttribute('data-dropdown-id');
+        const menu = document.getElementById(menuId);
+
+        if (menu) {
+          const isExpanded = btn.getAttribute('aria-expanded') === 'true' || false;
+
+          document.querySelectorAll('.dropdown-content').forEach(otherMenu => {
+            if (otherMenu !== menu) {
+              otherMenu.style.display = 'none';
+              document.querySelector(`[data-dropdown-id="${otherMenu.id}"]`)?.setAttribute('aria-expanded', 'false');
+            }
+          });
+
+          btn.setAttribute('aria-expanded', !isExpanded);
+          menu.style.display = isExpanded ? 'none' : 'block';
+        }
+      });
+    });
+
+    // Lógica para cerrar el dropdown al hacer clic fuera (global)
+    document.addEventListener('click', (e) => {
+        document.querySelectorAll('.dropdown').forEach(dropdown => {
+            const btn = dropdown.querySelector('a[data-dropdown-id]');
+            const menu = dropdown.querySelector('.dropdown-content');
+
+            if (btn && menu && !dropdown.contains(e.target)) {
+                menu.style.display = 'none';
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+
+
+    // ==========================================================
+    // LÓGICA DE FILTRADO DE CONSEJOS
+    // ==========================================================
+    document.querySelectorAll('.tip-category-nav button').forEach(button => {
+        button.addEventListener('click', () => {
+            const category = button.getAttribute('data-category');
+            
+            // Actualizar botones de categoría
+            document.querySelectorAll('.tip-category-nav button').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            
+            // Filtrar tarjetas de consejos
+            document.querySelectorAll('.tip-card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+
+
+    // ==========================================================
+    // CÓDIGO AÑADIDO/CORREGIDO: LÓGICA DE MODAL DE ACCESO (LOGIN)
+    // Se reemplaza la lógica simple por la de pestañas
+    // ==========================================================
+    const loginModal = document.getElementById('loginModal');
+    const loginBtn = document.getElementById('loginBtn');
+    const closeLoginModal = document.getElementById('closeLoginModal');
+    const tabButtons = document.querySelectorAll('.modal-tab-nav button');
+
+    // Lógica de Abrir/Cerrar Modal
+    loginBtn?.addEventListener('click', () => {
+        if (loginModal) {
+            loginModal.style.display = 'block';
+            loginModal.setAttribute('aria-hidden', 'false');
+            
+            // Asegura que la pestaña inicial (Cliente) esté activa
+            document.getElementById('client').classList.add('active'); 
+            document.getElementById('tabClient').classList.add('active');
+            document.getElementById('technician').classList.remove('active');
+            document.getElementById('admin').classList.remove('active');
+            document.getElementById('tabTechnician').classList.remove('active');
+            document.getElementById('tabAdmin').classList.remove('active');
+
+            setTimeout(() => document.getElementById('clientEmail').focus(), 100);
+        }
+    });
+
+    closeLoginModal?.addEventListener('click', () => {
+        if (loginModal) {
+            loginModal.style.display = 'none';
+            loginModal.setAttribute('aria-hidden', 'true');
+        }
+    });
+
+    loginModal?.addEventListener('click', e => {
+        if (e.target === loginModal) {
+            loginModal.style.display = 'none';
+            loginModal.setAttribute('aria-hidden', 'true');
+        }
+    });
+
+    // Lógica de Pestañas
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const targetTab = button.getAttribute('data-tab');
+
+            // Desactivar todas las pestañas y contenidos
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            // Activar la pestaña y contenido seleccionados
+            button.classList.add('active');
+            document.getElementById(targetTab).classList.add('active');
+        });
+    });
+
+    // Lógica de Formularios (Simulación de Envío)
+    document.getElementById('loginFormClient')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('clientEmail').value;
+        alert(`Iniciando sesión como Cliente: ${email}\n(En producción, esto conectaría con tu backend de Clientes)`);
+        e.target.reset();
+        loginModal.style.display = 'none';
+    });
+
+    document.getElementById('loginFormTechnician')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('techEmail').value;
+        alert(`Iniciando sesión como Técnico: ${email}\n(En producción, esto conectaría con tu backend de Técnicos)`);
+        e.target.reset();
+        loginModal.style.display = 'none';
+    });
+
+    document.getElementById('loginFormAdmin')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('adminEmail').value;
+        alert(`Accediendo al Panel de Administración\nEmail: ${email}\n(En producción, esto conectaría con tu backend de Administradores)`);
+        e.target.reset();
+        loginModal.style.display = 'none';
+    });
+    
+    // Simulación de enlaces de acción (olvidó contraseña, registro)
+    document.querySelectorAll('.forgotPassword').forEach(link => {
+        link.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Función de recuperación de contraseña (se implementaría una nueva vista o modal)');
+        });
+    });
+
+    document.getElementById('registerLinkClient')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Redirigiendo a la página de registro de Clientes (se implementaría una nueva vista)');
+    });
+  </script>
+</body>
+</html>

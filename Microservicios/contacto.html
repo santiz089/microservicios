@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Microservicios Locales • Contacto y Soporte</title>
+  <meta name="description" content="Contáctanos para preguntas, cotizaciones o soporte general. Te ofrecemos formulario de contacto, teléfono y email directo."/>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       ESTILOS BASE (Copiados y adaptados)
+       =========================================
+    */
+    :root{
+      --accent: #0B61FF; /* Azul principal (Neutral/General) */
+      --accent-dark: #0950d0;
+      --success: #10B981;
+      --danger: #ef4444; 
+      --muted: #6B7280;
+      --bg: #0a0e1a;
+      --card: #131722;
+      --card-hover: #1a1f2e;
+      --text: #e5e7eb;
+      --text-bright: #ffffff;
+      --border: rgba(255,255,255,0.08);
+      --glow: rgba(11, 97, 255, 0.15); /* Resplandor azul */
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Estilos base */
+    *{ box-sizing: border-box; margin: 0; padding: 0; }
+    body{ background-color: var(--bg); color: var(--text); min-height: 100vh; }
+    h1, h2, h3{ color: var(--text-bright); line-height: 1.2; }
+    a{ color: var(--accent); text-decoration: none; transition: color 0.3s; }
+    a:hover{ color: var(--accent-dark); }
+    .container{ max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Botones y Formularios */
+    button, .btn, input[type="submit"]{
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .primary{
+        background-color: var(--accent);
+        color: var(--bg); /* Texto oscuro sobre fondo claro */
+    }
+    .primary:hover{
+        background-color: var(--accent-dark);
+        box-shadow: 0 4px 15px var(--glow);
+    }
+    .secondary{
+        background-color: var(--card);
+        color: var(--text);
+        border: 1px solid var(--border);
+    }
+    .secondary:hover{
+        background-color: var(--card-hover);
+        border-color: var(--accent);
+    }
+
+    input:not([type="checkbox"]), textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--card);
+      color: var(--text);
+      font-size: 16px;
+      transition: border-color 0.3s;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Header y Navegación */
+    header{
+        background-color: rgba(10, 14, 26, 0.95);
+        backdrop-filter: blur(10px);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid var(--border);
+    }
+    nav{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+    }
+    .logo{
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--accent);
+    }
+    .nav-links{
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+    .nav-links a{
+        color: var(--text-bright);
+        font-weight: 500;
+        padding: 5px 0;
+        transition: color 0.3s, border-bottom 0.3s;
+    }
+    .nav-links a:hover{
+        color: var(--accent);
+    }
+    /* Estilo para resaltar la página activa */
+    .nav-links a.active-link, 
+    .nav-links .dropdown > a.active-link {
+        color: var(--accent);
+        font-weight: 700;
+        border-bottom: 2px solid var(--accent);
+    }
+    .nav-links .dropdown-content a.active-link {
+        color: var(--accent);
+        background-color: var(--bg);
+        font-weight: 600;
+    }
+    .hamburger{ display: none; background: none; border: none; color: var(--text-bright); padding: 5px; cursor: pointer; }
+
+    /* Dropdown Menus */
+    .dropdown {
+        position: relative;
+    }
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        min-width: 280px;
+        background-color: var(--card-hover);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+        border-radius: 6px;
+        padding: 8px 0;
+        z-index: 100;
+        top: calc(100% + 10px); 
+        left: -10px; 
+        border: 1px solid var(--border);
+    }
+    .dropdown-content a {
+        color: var(--text);
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        font-weight: 400;
+    }
+    .dropdown-content a:hover {
+        background-color: var(--bg);
+        color: var(--accent);
+    }
+
+    /* Contenido específico de esta página */
+    section{ padding: 80px 0; }
+    section h2{ font-size: 36px; text-align: center; margin-bottom: 40px; }
+
+    .contact-hero {
+        padding: 100px 0 60px;
+        text-align: center;
+        background: linear-gradient(to bottom, var(--card) 0%, var(--bg) 100%);
+    }
+    .contact-hero h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+        color: var(--accent);
+    }
+    .contact-hero p {
+        font-size: 20px;
+        color: var(--muted);
+        max-width: 800px;
+        margin: 0 auto 40px;
+    }
+
+    /* Grid de Contacto */
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 40px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    /* Formulario */
+    .contact-form-card {
+        background-color: var(--card);
+        padding: 40px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+    }
+    .contact-form-card h2 {
+        text-align: left;
+        font-size: 30px;
+        margin-bottom: 25px;
+        color: var(--text-bright);
+    }
+    .contact-form-card p {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+    
+    /* Canales Directos */
+    .direct-channels-card {
+        background-color: var(--card-hover);
+        padding: 40px 30px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+    }
+    .direct-channels-card h3 {
+        font-size: 24px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 10px;
+    }
+    .channel-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+    .channel-item svg {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        color: var(--accent);
+    }
+    .channel-item p {
+        margin: 0;
+        font-size: 16px;
+    }
+    .channel-item strong {
+        color: var(--text-bright);
+        display: block;
+        margin-bottom: 4px;
+        font-size: 18px;
+    }
+    .channel-item a {
+        color: var(--text);
+        transition: color 0.3s;
+    }
+    .channel-item a:hover {
+        color: var(--accent);
+    }
+
+    /* Social Media Section */
+    .social-links {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .social-links a {
+      display: inline-block;
+      margin-right: 15px;
+      color: var(--muted);
+      transition: color 0.3s;
+    }
+    .social-links a:hover {
+      color: var(--accent);
+    }
+    .social-links svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* ========================================================== */
+    /* INICIO DE ESTILOS AÑADIDOS PARA EL MODAL DE LOGIN */
+    /* ========================================================== */
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.8);
+        padding-top: 50px;
+    }
+    .modal-content {
+        background-color: var(--card);
+        margin: 5% auto;
+        padding: 30px;
+        border: 1px solid var(--border);
+        width: 90%;
+        max-width: 450px; /* Ajustado para un modal de login */
+        border-radius: 12px;
+        position: relative;
+    }
+    .close-btn {
+        color: var(--muted);
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+    .close-btn:hover,
+    .close-btn:focus {
+        color: var(--text-bright);
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .modal-content h3{ margin-bottom: 20px; }
+    
+    /* Estilos del modal de Login (Añadidos para el fix) */
+    .modal-tab-nav {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+    .modal-tab-nav button {
+        flex: 1;
+        padding: 12px 10px;
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-weight: 600;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        transition: border-color 0.3s, color 0.3s;
+    }
+    .modal-tab-nav button:hover {
+        color: var(--text-bright);
+    }
+    .modal-tab-nav button.active {
+        color: var(--accent);
+        border-bottom: 3px solid var(--accent);
+    }
+    .tab-content {
+        display: none;
+    }
+    .tab-content.active {
+        display: block;
+    }
+    .form-group {
+        margin-bottom: 20px;
+    }
+    .form-group label {
+        display: block; 
+        font-weight: 600; 
+        margin-bottom: 5px; 
+        color: var(--text-bright);
+    }
+    /* ========================================================== */
+    /* FIN DE ESTILOS AÑADIDOS PARA EL MODAL DE LOGIN */
+    /* ========================================================== */
+
+
+    /* Footer */
+    footer{
+        border-top: 1px solid var(--border);
+        padding: 30px 0;
+        text-align: center;
+        color: var(--muted);
+        margin-top: 40px;
+    }
+
+    /* Media Queries */
+    @media (max-width: 992px) {
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+        .direct-channels-card {
+            order: -1; /* Mueve la información de contacto directo arriba en móvil */
+        }
+    }
+    @media (max-width: 768px) {
+        /* Navegación Móvil */
+        .hamburger{ display: block; }
+        .nav-links{
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 67px;
+            right: 0;
+            left: 0;
+            background-color: var(--bg);
+            border-top: 1px solid var(--border);
+            padding: 20px 0;
+            align-items: flex-start;
+            z-index: 999;
+        }
+        .nav-links.active{ display: flex; }
+        .nav-links a, .nav-links button{
+            width: 100%;
+            padding: 10px 20px;
+            text-align: left;
+        }
+        .nav-links button{ margin-top: 10px; }
+
+        .dropdown { width: 100%; }
+        .dropdown > a { padding: 10px 20px; width: 100%; }
+        .dropdown-content {
+            position: static; 
+            width: 90%;
+            margin: 0 auto 10px;
+            box-shadow: none;
+            background-color: var(--card); 
+        }
+        .dropdown-content a {
+            padding-left: 30px; 
+        }
+
+        /* Contenido */
+        .contact-hero h1{ font-size: 36px; }
+        .contact-form-card { padding: 25px; }
+        .direct-channels-card { padding: 25px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+        <nav role="navigation" aria-label="Menú principal">
+            <div class="logo">Microservicios Locales</div>
+            <div class="nav-links" id="navLinks" role="menu">
+                <a href="index.html" role="menuitem">Inicio</a>
+
+                <div class="dropdown">
+                    <a href="servicios.html" data-dropdown-id="servicesMenu" aria-expanded="false" role="button" aria-controls="servicesMenu" style="display:flex;align-items:center;gap:5px;">
+                        Servicios
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </a>
+                    <div class="dropdown-content" id="servicesMenu" aria-hidden="true" role="menu">
+                        <a href="servicios/reparacion_hardware.html" role="menuitem">Reparación de Hardware</a>
+                        <a href="servicios/mantenimiento_preventivo.html" role="menuitem">Mantenimiento Preventivo</a>
+                        <a href="servicios/formateos.html" role="menuitem">Formateos</a>
+                        <a href="servicios/limpieza_virus.html" role="menuitem">Limpieza de Virus</a>
+                        <a href="servicios/instalacion_software.html" role="menuitem">Instalación de Software</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="plomeria.html" data-dropdown-id="plomeriaMenu" aria-expanded="false" role="button" aria-controls="plomeriaMenu" style="display:flex;align-items:center;gap:5px;">
+                        Plomería
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </a>
+                    <div class="dropdown-content" id="plomeriaMenu" aria-hidden="true" role="menu">
+                        <a href="plomeria/fugas.html" role="menuitem">Fugas</a>
+                        <a href="plomeria/instalacion_tuberia.html" role="menuitem">Instalación y Reparación de Tubería</a>
+                        <a href="plomeria/mantenimiento_general.html" role="menuitem">Mantenimiento General</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="electricidad.html" data-dropdown-id="electricidadMenu" aria-expanded="false" role="button" aria-controls="electricidadMenu" style="display:flex;align-items:center;gap:5px;">
+                        Electricidad
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </a>
+                    <div class="dropdown-content" id="electricidadMenu" aria-hidden="true" role="menu">
+                        <a href="electricidad/instalaciones_casa.html" role="menuitem">Instalaciones Casa Habitación</a>
+                        <a href="electricidad/cortos_fallas.html" role="menuitem">Cortos/Fallas Eléctricas</a>
+                        <a href="electricidad/diagnostico.html" role="menuitem">Diagnóstico</a>
+                    </div>
+                </div>
+
+                <a href="nosotros.html" role="menuitem">Nosotros</a>
+                <a href="solicitar_servicio.html" role="menuitem">Solicitar servicio</a>
+                <a href="ubicacion.html" role="menuitem">Ubicacion</a>
+                <a href="contacto.html" role="menuitem" class="active-link">Contacto</a>
+                <a href="testimonios.html" role="menuitem">Testimonios</a>
+                <a href="faq.html" role="menuitem">Preguntas frecuentes</a>
+                <a href="consejos.html" role="menuitem">Consejos</a>
+
+                <button id="loginBtn" class="secondary" role="menuitem">Acceder</button>
+            </div>
+            <button class="hamburger" id="hamb" aria-label="Abrir menú" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </nav>
+    </div>
+  </header>
+  <section class="contact-hero">
+    <div class="container">
+      <h1>Hablemos. ¿En qué podemos ayudarte?</h1>
+      <p>Nuestro equipo de soporte está listo para responder tus preguntas, darte una cotización o gestionar cualquier consulta general.</p>
+    </div>
+  </section>
+  
+  <hr style="border-color: var(--border); margin: 0;"/>
+
+  <section id="canales-contacto">
+    <div class="container">
+        <div class="contact-grid">
+            
+            <div class="contact-form-card">
+                <h2>Envíanos un Mensaje</h2>
+                <p>Usa el formulario para consultas no urgentes, información comercial o feedback. Te responderemos en menos de 24 horas hábiles.</p>
+
+                <form id="contactForm">
+                    <label for="fullName">Nombre Completo *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+
+                    <label for="email">Correo Electrónico *</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="subject">Asunto</label>
+                    <input type="text" id="subject" name="subject" placeholder="Ej: Consulta sobre Plomería, Facturación, etc.">
+
+                    <label for="message">Mensaje *</label>
+                    <textarea id="message" name="message" rows="6" required placeholder="Escribe aquí tu consulta..."></textarea>
+                    
+                    <button type="submit" class="primary" style="width: 100%; justify-content: center; padding: 15px;">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                      Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+
+            <div class="direct-channels-card">
+                <h3>Contactos Rápidos y Redes</h3>
+
+                <div class="channel-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-5.32-5.32 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <div>
+                        <strong>Línea Directa (24/7)</strong>
+                        <a href="tel:+525512345678">+52 55 1234 5678</a>
+                        <p style="color: var(--muted); font-size: 14px; margin-top: 5px;">Ideal para emergencias (fugas, cortos, fallas críticas).</p>
+                    </div>
+                </div>
+
+                <div class="channel-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <div>
+                        <strong>Correo Electrónico</strong>
+                        <a href="mailto:soporte@microservicios.com">soporte@microservicios.com</a>
+                        <p style="color: var(--muted); font-size: 14px; margin-top: 5px;">Para facturación, cotizaciones y documentos.</p>
+                    </div>
+                </div>
+
+                <div class="channel-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: #25D366;"><path d="M21 12.5v1.2c0 2.2-1.7 3.8-3.8 3.8h-1.4l-.8 2.2-2.3-1.2c-.6.3-1.3.5-2 .5-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8z"></path><path d="M12 2C6.48 2 2 6.48 2 12c0 2.45.87 4.74 2.34 6.55L2.34 22l3.41-1.02c1.86 1.34 4.09 2.02 6.25 2.02 5.52 0 10-4.48 10-10S17.52 2 12 2z" fill="#25D366" stroke="none"></path><path d="M17.5 14.3c-.2-.1-1.2-.6-1.4-.7s-.3-.1-.5.1-1.8 2.2-2.1 2.4-.6.3-1.2.1c-.6-.2-2.5-1-4.7-2.9-.8-.8-1.5-1.9-1.5-2.2s.1-.6.3-.7c.1-.1.3-.3.4-.4s.2-.3.3-.6.1-.4 0-.6-.5-1.2-.7-1.6c-.2-.4-.4-.3-.5-.3h-.4c-.1 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.4 3.9 3.4 2.3 1 2.3 1 2.8.9.6-.1 1.6-.6 2-.9.4-.3.7-.4.8-.6s.3-.4.3-.8c0-.4-.4-.6-.8-.7z" fill="#ffffff" stroke="none"></path></svg>
+
+                    <div>
+                        <strong>Soporte por WhatsApp</strong>
+                        <a href="https://wa.me/525512345678" target="_blank">Enviar Mensaje</a>
+                        <p style="color: var(--muted); font-size: 14px; margin-top: 5px;">Chat directo para seguimiento o dudas rápidas.</p>
+                    </div>
+                </div>
+
+                <div class="channel-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 11-9 11s-9-4-9-11a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <div>
+                        <strong>Visita Nuestra Oficina</strong>
+                        <a href="ubicacion.html">Ver Dirección y Horarios</a>
+                        <p style="color: var(--muted); font-size: 14px; margin-top: 5px;">Solo para consultas administrativas o dejar equipos.</p>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                  <p style="color: var(--text-bright); font-weight: 600; margin-bottom: 10px;">Síguenos en redes:</p>
+                  <a href="#" aria-label="Facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                  </a>
+                  <a href="#" aria-label="Twitter">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2.3-2.1 0-3.9-1.4-4.5-3.3.3.1.6.1.9.1.5 0 1-.1 1.4-.2-2.3-.5-4-2.7-4-5.2s1.7-4.7 4-5.2c-.5-.8-1-1.7-1-2.7.7.9 1.6 1.6 2.6 2.1C8.2 4 10 3 12 3c3.4 0 6.4 1.8 8 4.5 2.1-1.2 4-2.9 5.2-4.5-1.1 1.8-2.6 3.3-4.2 4.2z"></path></svg>
+                  </a>
+                  <a href="#" aria-label="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                  </a>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+  </section>
+
+  <div id="loginModal" class="modal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.8); padding-top: 50px;" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" aria-hidden="true">
+    <div class="modal-content">
+      <span class="close-btn" id="closeLoginModal">×</span>
+      <h3 id="loginModalTitle" style="text-align: center;">Acceder al Panel</h3>
+      <p style="color: var(--muted); margin-bottom: 25px; text-align: center;">Selecciona tu tipo de cuenta para continuar.</p>
+      <div class="modal-tab-nav">
+        <button id="tabClient" class="active" data-tab="client">Cliente</button>
+        <button id="tabTechnician" data-tab="technician">Técnico</button>
+        <button id="tabAdmin" data-tab="admin">Admin</button>
+      </div>
+      <div id="client" class="tab-content active">
+        <form id="loginFormClient">
+          <div class="form-group">
+            <label for="clientEmail">Email de Cliente</label>
+            <input type="email" id="clientEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="clientPassword">Contraseña</label>
+            <input type="password" id="clientPassword" name="password" required>
+          </div>
+          <button type="submit" class="primary" style="width: 100%; justify-content: center; padding: 12px 20px;">Acceder como Cliente</button>
+          <p style="text-align: center; margin-top: 15px;"><a href="#" class="forgotPassword" style="font-size: 14px;">¿Olvidaste tu contraseña?</a></p>
+          <p style="text-align: center; margin-top: 15px; border-top: 1px solid var(--border); padding-top: 15px;"><a href="#" id="registerLinkClient">¿Aún no tienes cuenta? Regístrate aquí</a></p>
+        </form>
+      </div>
+      <div id="technician" class="tab-content">
+        <form id="loginFormTechnician">
+          <div class="form-group">
+            <label for="techEmail">Email de Técnico</label>
+            <input type="email" id="techEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="techPassword">Contraseña</label>
+            <input type="password" id="techPassword" name="password" required>
+          </div>
+          <button type="submit" class="secondary" style="width: 100%; justify-content: center; padding: 12px 20px;">Acceder como Técnico</button>
+          <p style="text-align: center; margin-top: 15px;"><a href="#" class="forgotPassword" style="font-size: 14px;">¿Olvidaste tu contraseña?</a></p>
+        </form>
+      </div>
+      <div id="admin" class="tab-content">
+        <form id="loginFormAdmin">
+          <div class="form-group">
+            <label for="adminEmail">Email de Administrador</label>
+            <input type="email" id="adminEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="adminCode">Código de Acceso Único</label>
+            <input type="password" id="adminCode" name="code" required>
+          </div>
+          <button type="submit" class="secondary" style="width: 100%; justify-content: center; padding: 12px 20px; background-color: var(--danger);">Acceder como Admin</button>
+          <p style="text-align: center; margin-top: 15px; color: var(--muted); font-size: 14px;">Solo para personal autorizado.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="container">
+      <p>© 2024 Microservicios Locales. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================================
+    // LÓGICA DE NAVEGACIÓN (HAMBURGER Y DROPDOWNS)
+    // ==========================================================
+    // Lógica de Menú Hamburguesa
+    const hamb = document.getElementById('hamb');
+    const navLinks = document.getElementById('navLinks');
+    hamb.addEventListener('click', () => {
+        const isExpanded = hamb.getAttribute('aria-expanded') === 'true' || false;
+        hamb.setAttribute('aria-expanded', !isExpanded);
+        navLinks.classList.toggle('active');
+    });
+
+    // Lógica de Dropdown generalizada
+    document.querySelectorAll('.dropdown > a[data-dropdown-id]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        const menuId = btn.getAttribute('data-dropdown-id');
+        const menu = document.getElementById(menuId);
+
+        if (menu) {
+          const isExpanded = btn.getAttribute('aria-expanded') === 'true' || false;
+
+          document.querySelectorAll('.dropdown-content').forEach(otherMenu => {
+            if (otherMenu !== menu) {
+              otherMenu.style.display = 'none';
+              document.querySelector(`[data-dropdown-id="${otherMenu.id}"]`)?.setAttribute('aria-expanded', 'false');
+            }
+          });
+
+          btn.setAttribute('aria-expanded', !isExpanded);
+          menu.style.display = isExpanded ? 'none' : 'block';
+        }
+      });
+    });
+
+    // Lógica para cerrar el dropdown al hacer clic fuera (global)
+    document.addEventListener('click', (e) => {
+        document.querySelectorAll('.dropdown').forEach(dropdown => {
+            const btn = dropdown.querySelector('a[data-dropdown-id]');
+            const menu = dropdown.querySelector('.dropdown-content');
+
+            if (btn && menu && !dropdown.contains(e.target)) {
+                menu.style.display = 'none';
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+
+
+    // ==========================================================
+    // LÓGICA DE FORMULARIO DE CONTACTO (SIMULACIÓN)
+    // ==========================================================
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('fullName').value;
+        const email = document.getElementById('email').value;
+        const subject = document.getElementById('subject').value || 'Sin Asunto';
+        
+        alert(`¡Gracias, ${name}! Tu mensaje ha sido recibido con el asunto "${subject}".\n\nTe contactaremos a ${email} en las próximas 24 horas hábiles.\n\n(Esta es una simulación de envío al servidor)`);
+
+        e.target.reset(); // Limpia el formulario
+    });
+
+    // ==========================================================
+    // CÓDIGO AÑADIDO/CORREGIDO: LÓGICA DE MODAL DE ACCESO (LOGIN)
+    // Se reemplaza la lógica simple/comentada por la de pestañas
+    // ==========================================================
+    const loginModal = document.getElementById('loginModal');
+    const loginBtn = document.getElementById('loginBtn');
+    const closeLoginModal = document.getElementById('closeLoginModal');
+    const tabButtons = document.querySelectorAll('.modal-tab-nav button');
+
+    // Lógica de Abrir/Cerrar Modal
+    loginBtn?.addEventListener('click', () => {
+        if (loginModal) {
+            loginModal.style.display = 'block';
+            loginModal.setAttribute('aria-hidden', 'false');
+            
+            // Asegura que la pestaña inicial (Cliente) esté activa
+            document.getElementById('client').classList.add('active'); 
+            document.getElementById('tabClient').classList.add('active');
+            document.getElementById('technician').classList.remove('active');
+            document.getElementById('admin').classList.remove('active');
+            document.getElementById('tabTechnician').classList.remove('active');
+            document.getElementById('tabAdmin').classList.remove('active');
+
+            setTimeout(() => document.getElementById('clientEmail').focus(), 100);
+        }
+    });
+
+    closeLoginModal?.addEventListener('click', () => {
+        if (loginModal) {
+            loginModal.style.display = 'none';
+            loginModal.setAttribute('aria-hidden', 'true');
+        }
+    });
+
+    loginModal?.addEventListener('click', e => {
+        if (e.target === loginModal) {
+            loginModal.style.display = 'none';
+            loginModal.setAttribute('aria-hidden', 'true');
+        }
+    });
+
+    // Lógica de Pestañas
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const targetTab = button.getAttribute('data-tab');
+
+            // Desactivar todas las pestañas y contenidos
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            // Activar la pestaña y contenido seleccionados
+            button.classList.add('active');
+            document.getElementById(targetTab).classList.add('active');
+        });
+    });
+
+    // Lógica de Formularios (Simulación de Envío)
+    document.getElementById('loginFormClient')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('clientEmail').value;
+        alert(`Iniciando sesión como Cliente: ${email}\n(En producción, esto conectaría con tu backend de Clientes)`);
+        e.target.reset();
+        loginModal.style.display = 'none';
+    });
+
+    document.getElementById('loginFormTechnician')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('techEmail').value;
+        alert(`Iniciando sesión como Técnico: ${email}\n(En producción, esto conectaría con tu backend de Técnicos)`);
+        e.target.reset();
+        loginModal.style.display = 'none';
+    });
+
+    document.getElementById('loginFormAdmin')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('adminEmail').value;
+        alert(`Accediendo al Panel de Administración\nEmail: ${email}\n(En producción, esto conectaría con tu backend de Administradores)`);
+        e.target.reset();
+        loginModal.style.display = 'none';
+    });
+    
+    // Simulación de enlaces de acción (olvidó contraseña, registro)
+    document.querySelectorAll('.forgotPassword').forEach(link => {
+        link.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Función de recuperación de contraseña (se implementaría una nueva vista o modal)');
+        });
+    });
+
+    document.getElementById('registerLinkClient')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Redirigiendo a la página de registro de Clientes (se implementaría una nueva vista)');
+    });
+  </script>
+</body>
+</html>
